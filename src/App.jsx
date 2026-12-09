@@ -30,8 +30,8 @@ const copy = {
     carbonText: "A research direction exploring soil organic carbon estimation and digital soil mapping using environmental and geospatial data. It is not currently offered as a commercial product or carbon-accounting service.",
     carbonStatus: "RESEARCH DIRECTION · FEASIBILITY TO BE ESTABLISHED",
     modelKicker: "HOW WE WORK WITH CLIENTS", modelTitleA: "Products that scale.", modelTitleB: "Projects that solve.",
-    modelIntro: "Varia Studio follows a hybrid business model: subscription-based digital products alongside carefully scoped B2B research and technology engagements.",
-    saasTitle: "01 / PRODUCT SUBSCRIPTIONS", saasText: "Our own digital tools are designed to become accessible, repeatable products. VariaJarvis is the first product in this direction.",
+    modelIntro: "Varia Studio is designed around a hybrid business model: subscription-based digital products alongside carefully scoped B2B research and technology engagements.",
+    saasTitle: "01 / PRODUCT SUBSCRIPTIONS", saasText: "The current VariaJarvis v1 is a free web calculator. We are exploring subscription-based access for future expanded product capabilities, subject to user needs and validation.",
     b2bTitle: "02 / B2B ENGAGEMENTS", b2bText: "For organizations with a specific challenge, we offer scoped technical work with agreed deliverables, timelines and acceptance criteria.",
     engagementTypes: [["Data & Feasibility Sprint", "Assess the problem, available data, constraints and technical feasibility."], ["Applied Prototype Sprint", "Build a bounded proof of concept to test a specific workflow or technical assumption."], ["Technical Delivery Partnership", "Deliver agreed software and data-system components in defined milestones."]],
     modelNote: "We do not promise production readiness, field performance or measurable impact before the relevant evidence exists.",
@@ -130,8 +130,8 @@ const copy = {
     carbonText: "مسیر پژوهشی برای بررسی برآورد کربن آلی خاک و نقشه‌سازی دیجیتال خاک با استفاده از داده‌های محیطی و مکانی. این پروژه در حال حاضر محصول تجاری یا خدمت حسابداری کربن نیست.",
     carbonStatus: "مسیر پژوهشی · نیازمند امکان‌سنجی",
     modelKicker: "مدل همکاری با مشتریان", modelTitleA: "محصولاتی برای توسعه‌پذیری.", modelTitleB: "پروژه‌هایی برای حل مسئله.",
-    modelIntro: "مدل کسب‌وکار واریا استودیو ترکیبی است: محصولات دیجیتال اشتراکی در کنار همکاری‌های تخصصی و دارای دامنه مشخص در حوزه فناوری و پژوهش برای سازمان‌ها.",
-    saasTitle: "۰۱ / اشتراک محصولات", saasText: "ابزارهای دیجیتال خودمان را به‌عنوان محصولاتی قابل دسترس و تکرارپذیر توسعه می‌دهیم. واریا جرویس نخستین محصول این مسیر است.",
+    modelIntro: "مدل کسب‌وکار واریا استودیو بر پایه ساختاری ترکیبی طراحی شده است: محصولات دیجیتال اشتراکی در کنار همکاری‌های تخصصی و دارای دامنه مشخص در حوزه فناوری و پژوهش برای سازمان‌ها.",
+    saasTitle: "۰۱ / اشتراک محصولات", saasText: "نسخه فعلی VariaJarvis یک محاسبه‌گر رایگان تحت وب است. توسعه قابلیت‌های پیشرفته‌تر و دسترسی اشتراکی به آن، پس از بررسی نیاز کاربران و اعتبارسنجی انجام خواهد شد.",
     b2bTitle: "۰۲ / همکاری سازمانی", b2bText: "برای سازمان‌هایی که مسئله مشخصی دارند، خدمات فنی با خروجی، زمان‌بندی و معیار پذیرش توافق‌شده تعریف می‌کنیم.",
     engagementTypes: [["ارزیابی داده و امکان‌سنجی", "بررسی مسئله، داده‌های موجود، محدودیت‌ها و امکان‌پذیری فنی."], ["نمونه‌سازی کاربردی", "ساخت نمونه اولیه محدود برای آزمودن یک جریان کار یا فرضیه فنی مشخص."], ["همکاری در تحویل فنی", "تحویل اجزای توافق‌شده نرم‌افزار و سامانه داده در نقاط عطف مشخص."]],
     modelNote: "پیش از وجود شواهد مرتبط، آمادگی تولید، عملکرد میدانی یا اثر قابل اندازه‌گیری را تضمین نمی‌کنیم.",
@@ -351,7 +351,7 @@ function BusinessModel({ t }) {
   return <section className="business-section section-block" id="business-model"><div className="section-wrap">
     <div className="business-heading reveal"><div><div className="section-kicker">{t.modelKicker}</div><h2>{t.modelTitleA}<br/><em>{t.modelTitleB}</em></h2></div><p>{t.modelIntro}</p></div>
     <div className="business-grid">
-      <article className="business-card reveal"><span className="business-no">{t.saasTitle}</span><h3>VariaJarvis & future tools</h3><p>{t.saasText}</p><span className="business-tag">SUBSCRIPTION-BASED DIGITAL PRODUCTS</span></article>
+      <article className="business-card reveal"><span className="business-no">{t.saasTitle}</span><h3>VariaJarvis & future tools</h3><p>{t.saasText}</p><span className="business-tag">CURRENT FREE TOOL · FUTURE SUBSCRIPTIONS</span></article>
       <article className="business-card reveal"><span className="business-no">{t.b2bTitle}</span><h3>Specialized B2B work</h3><p>{t.b2bText}</p><div className="engagement-list">{t.engagementTypes.map(([name,desc])=><div key={name}><b>{name}</b><span>{desc}</span></div>)}</div></article>
     </div>
     <p className="business-note">{t.modelNote}</p>
