@@ -12,8 +12,29 @@ const X_URL = "https://x.com/thevaria_studio";
 
 const copy = {
   en: {
-    nav: [["Studio", "#studio"], ["Product", "#product"], ["Case study", "#case-study"], ["Approach", "#approach"]],
+    nav: [["Studio", "#studio"], ["Solutions", "#solutions"], ["Product", "#product"], ["Portfolio", "#portfolio"], ["Case study", "#case-study"], ["Approach", "#approach"]],
     contact: "Start a conversation",
+    solutionsKicker: "WHAT WE DO", solutionsTitleA: "Focused expertise.", solutionsTitleB: "Practical delivery.",
+    solutionsIntro: "We combine agricultural context with data and software engineering. Every engagement starts with a defined problem, a realistic scope and clear acceptance criteria.",
+    solutions: [
+      ["01", "Agricultural data systems", "Turn fragmented agricultural and environmental data into structured, usable workflows.", ["Data pipelines and integration", "Dashboards and decision-support tools", "Data quality and feasibility reviews"]],
+      ["02", "Applied AI & computer vision", "Evaluate where machine learning can help — then build and test a focused prototype.", ["Use-case and dataset assessment", "Model evaluation and prototyping", "Integration planning and technical review"]],
+      ["03", "Digital product development", "Design and develop practical software around real agricultural operations.", ["Product discovery and requirements", "Web tools, APIs and prototypes", "Technical delivery with defined milestones"]]
+    ],
+    portfolioKicker: "OUR PROJECTS", portfolioTitleA: "One flagship product.", portfolioTitleB: "Two research directions.",
+    portfolioIntro: "Our portfolio is deliberately focused. VariaJarvis is the active flagship product; VariaVision and VariaCarbon are research and development initiatives at earlier validation stages.",
+    visionTitle: "VariaVision", visionSubtitle: "Crop Intelligence · Computer Vision",
+    visionText: "An experimental computer-vision initiative exploring crop and weed detection in aerial agricultural imagery. The existing prototype is an internal technical asset, not a field-validated commercial system.",
+    visionStatus: "EXPERIMENTAL PROTOTYPE · NOT FIELD-VALIDATED",
+    carbonTitle: "VariaCarbon", carbonSubtitle: "Soil Intelligence · Soil Carbon",
+    carbonText: "A research direction exploring soil organic carbon estimation and digital soil mapping using environmental and geospatial data. It is not currently offered as a commercial product or carbon-accounting service.",
+    carbonStatus: "RESEARCH DIRECTION · FEASIBILITY TO BE ESTABLISHED",
+    modelKicker: "HOW WE WORK WITH CLIENTS", modelTitleA: "Products that scale.", modelTitleB: "Projects that solve.",
+    modelIntro: "Varia Studio follows a hybrid business model: subscription-based digital products alongside carefully scoped B2B research and technology engagements.",
+    saasTitle: "01 / PRODUCT SUBSCRIPTIONS", saasText: "Our own digital tools are designed to become accessible, repeatable products. VariaJarvis is the first product in this direction.",
+    b2bTitle: "02 / B2B ENGAGEMENTS", b2bText: "For organizations with a specific challenge, we offer scoped technical work with agreed deliverables, timelines and acceptance criteria.",
+    engagementTypes: [["Data & Feasibility Sprint", "Assess the problem, available data, constraints and technical feasibility."], ["Applied Prototype Sprint", "Build a bounded proof of concept to test a specific workflow or technical assumption."], ["Technical Delivery Partnership", "Deliver agreed software and data-system components in defined milestones."]],
+    modelNote: "We do not promise production readiness, field performance or measurable impact before the relevant evidence exists."
     eyebrow: "INDEPENDENT AGRICULTURAL TECHNOLOGY STUDIO",
     heroA: "Science into",
     heroB: "working systems.",
@@ -91,8 +112,29 @@ const copy = {
     scroll: "SCROLL TO EXPLORE"
   },
   fa: {
-    nav: [["استودیو", "#studio"], ["محصول", "#product"], ["مطالعه موردی", "#case-study"], ["روش کار", "#approach"]],
+    nav: [["استودیو", "#studio"], ["راهکارها", "#solutions"], ["محصول", "#product"], ["پروژه‌ها", "#portfolio"], ["مطالعه موردی", "#case-study"], ["روش کار", "#approach"]],
     contact: "شروع گفتگو",
+    solutionsKicker: "حوزه فعالیت ما", solutionsTitleA: "تخصص متمرکز.", solutionsTitleB: "اجرای کاربردی.",
+    solutionsIntro: "ما زمینه کشاورزی را با مهندسی داده و نرم‌افزار پیوند می‌دهیم. هر همکاری با مسئله‌ای مشخص، دامنه‌ای واقع‌بینانه و معیارهای پذیرش روشن آغاز می‌شود.",
+    solutions: [
+      ["۰۱", "سامانه‌های داده کشاورزی", "داده‌های پراکنده کشاورزی و محیطی را به جریان‌های کاری ساختاریافته و قابل استفاده تبدیل می‌کنیم.", ["خطوط پردازش و یکپارچه‌سازی داده", "داشبورد و ابزارهای پشتیبان تصمیم", "ارزیابی کیفیت داده و امکان‌سنجی"]],
+      ["۰۲", "هوش مصنوعی کاربردی و بینایی ماشین", "بررسی می‌کنیم یادگیری ماشین کجا مفید است؛ سپس نمونه‌ای متمرکز می‌سازیم و می‌سنجیم.", ["ارزیابی مسئله و مجموعه‌داده", "ارزیابی مدل و نمونه‌سازی", "بررسی فنی و برنامه‌ریزی یکپارچه‌سازی"]],
+      ["۰۳", "توسعه محصولات دیجیتال", "نرم‌افزارهای کاربردی را بر اساس عملیات و نیازهای واقعی کشاورزی طراحی و توسعه می‌دهیم.", ["شناخت محصول و نیازمندی‌ها", "ابزارهای وب، API و نمونه اولیه", "تحویل فنی با نقاط عطف مشخص"]]
+    ],
+    portfolioKicker: "پروژه‌های ما", portfolioTitleA: "یک محصول پرچم‌دار.", portfolioTitleB: "دو مسیر پژوهش و توسعه.",
+    portfolioIntro: "سبد پروژه‌های ما آگاهانه متمرکز است. واریا جرویس محصول پرچم‌دار و فعال ماست؛ واریا ویژن و واریا کربن ابتکارهای پژوهش و توسعه در مراحل ابتدایی‌تر اعتبارسنجی‌اند.",
+    visionTitle: "VariaVision", visionSubtitle: "هوشمندی محصول · بینایی ماشین",
+    visionText: "ابتکاری آزمایشی در حوزه بینایی ماشین برای بررسی تشخیص محصول و علف هرز در تصاویر هوایی کشاورزی. نمونه فعلی یک دارایی فنی داخلی است و سامانه تجاری اعتبارسنجی‌شده در مزرعه محسوب نمی‌شود.",
+    visionStatus: "نمونه اولیه آزمایشی · فاقد اعتبارسنجی میدانی",
+    carbonTitle: "VariaCarbon", carbonSubtitle: "هوشمندی خاک · کربن آلی خاک",
+    carbonText: "مسیر پژوهشی برای بررسی برآورد کربن آلی خاک و نقشه‌سازی دیجیتال خاک با استفاده از داده‌های محیطی و مکانی. این پروژه در حال حاضر محصول تجاری یا خدمت حسابداری کربن نیست.",
+    carbonStatus: "مسیر پژوهشی · نیازمند امکان‌سنجی",
+    modelKicker: "مدل همکاری با مشتریان", modelTitleA: "محصولاتی برای توسعه‌پذیری.", modelTitleB: "پروژه‌هایی برای حل مسئله.",
+    modelIntro: "مدل کسب‌وکار واریا استودیو ترکیبی است: محصولات دیجیتال اشتراکی در کنار همکاری‌های تخصصی و دارای دامنه مشخص در حوزه فناوری و پژوهش برای سازمان‌ها.",
+    saasTitle: "۰۱ / اشتراک محصولات", saasText: "ابزارهای دیجیتال خودمان را به‌عنوان محصولاتی قابل دسترس و تکرارپذیر توسعه می‌دهیم. واریا جرویس نخستین محصول این مسیر است.",
+    b2bTitle: "۰۲ / همکاری سازمانی", b2bText: "برای سازمان‌هایی که مسئله مشخصی دارند، خدمات فنی با خروجی، زمان‌بندی و معیار پذیرش توافق‌شده تعریف می‌کنیم.",
+    engagementTypes: [["ارزیابی داده و امکان‌سنجی", "بررسی مسئله، داده‌های موجود، محدودیت‌ها و امکان‌پذیری فنی."], ["نمونه‌سازی کاربردی", "ساخت نمونه اولیه محدود برای آزمودن یک جریان کار یا فرضیه فنی مشخص."], ["همکاری در تحویل فنی", "تحویل اجزای توافق‌شده نرم‌افزار و سامانه داده در نقاط عطف مشخص."]],
+    modelNote: "پیش از وجود شواهد مرتبط، آمادگی تولید، عملکرد میدانی یا اثر قابل اندازه‌گیری را تضمین نمی‌کنیم."
     eyebrow: "استودیوی مستقل فناوری کشاورزی",
     heroA: "علم، به",
     heroB: "راهکارهای عملی.",
@@ -238,6 +280,13 @@ function StudioIntro({ t }) {
   </section>;
 }
 
+function Solutions({ t }) {
+  return <section className="solutions-section section-block" id="solutions"><div className="section-wrap">
+    <div className="solutions-heading reveal"><div><div className="section-kicker">{t.solutionsKicker}</div><h2>{t.solutionsTitleA}<br/><em>{t.solutionsTitleB}</em></h2></div><p>{t.solutionsIntro}</p></div>
+    <div className="solutions-grid">{t.solutions.map(([n,title,desc,items])=><article className="solution-card reveal" key={n}><span className="solution-no">{n}</span><h3>{title}</h3><p>{desc}</p><ul>{items.map(item=><li key={item}><Check size={13}/>{item}</li>)}</ul></article>)}</div>
+  </div></section>;
+}
+
 function Product({ t }) {
   return <section className="product-section" id="product"><div className="section-wrap product-layout">
     <div className="product-copy reveal">
@@ -288,6 +337,27 @@ function CaseStudy({ t, lang }) {
   </div></section>;
 }
 
+function Portfolio({ t }) {
+  return <section className="portfolio-section section-block" id="portfolio"><div className="section-wrap">
+    <div className="portfolio-heading reveal"><div><div className="section-kicker">{t.portfolioKicker}</div><h2>{t.portfolioTitleA}<br/><em>{t.portfolioTitleB}</em></h2></div><p>{t.portfolioIntro}</p></div>
+    <div className="portfolio-grid">
+      <article className="portfolio-card portfolio-vision reveal"><div className="portfolio-index">V / 02</div><div className="portfolio-content"><div className="section-kicker">CROP INTELLIGENCE</div><h3>{t.visionTitle}</h3><h4>{t.visionSubtitle}</h4><p>{t.visionText}</p><span className="portfolio-status">{t.visionStatus}</span></div></article>
+      <article className="portfolio-card portfolio-carbon reveal"><div className="portfolio-index">V / 03</div><div className="portfolio-content"><div className="section-kicker">SOIL INTELLIGENCE</div><h3>{t.carbonTitle}</h3><h4>{t.carbonSubtitle}</h4><p>{t.carbonText}</p><span className="portfolio-status">{t.carbonStatus}</span></div></article>
+    </div>
+  </div></section>;
+}
+
+function BusinessModel({ t }) {
+  return <section className="business-section section-block" id="business-model"><div className="section-wrap">
+    <div className="business-heading reveal"><div><div className="section-kicker">{t.modelKicker}</div><h2>{t.modelTitleA}<br/><em>{t.modelTitleB}</em></h2></div><p>{t.modelIntro}</p></div>
+    <div className="business-grid">
+      <article className="business-card reveal"><span className="business-no">{t.saasTitle}</span><h3>VariaJarvis & future tools</h3><p>{t.saasText}</p><span className="business-tag">SUBSCRIPTION-BASED DIGITAL PRODUCTS</span></article>
+      <article className="business-card reveal"><span className="business-no">{t.b2bTitle}</span><h3>Specialized B2B work</h3><p>{t.b2bText}</p><div className="engagement-list">{t.engagementTypes.map(([name,desc])=><div key={name}><b>{name}</b><span>{desc}</span></div>)}</div></article>
+    </div>
+    <p className="business-note">{t.modelNote}</p>
+  </div></section>;
+}
+
 function Approach({ t }) {
   return <section className="approach-section section-block" id="approach"><div className="section-wrap">
     <div className="approach-heading reveal"><div><div className="section-kicker">{t.approachKicker}</div><h2>{t.approachTitleA}<br/><em>{t.approachTitleB}</em></h2></div><p>{t.approachText}</p></div>
@@ -330,5 +400,5 @@ export default function App() {
     nodes.forEach(n=>observer.observe(n));
     return ()=>observer.disconnect();
   },[lang]);
-  return <div className={"site-root "+(lang==="fa"?"is-fa":"is-en")}><Navbar t={t} lang={lang} setLang={setLang}/><main><Hero t={t}/><StudioIntro t={t}/><Product t={t}/><CaseStudy t={t} lang={lang}/><Approach t={t}/><section className="founder-section section-wrap"><div className="founder-mark reveal">M<span>K</span></div><div className="founder-copy reveal"><div className="section-kicker">{t.aboutKicker}</div><h2>{t.aboutTitleA}<br/><em>{t.aboutTitleB}</em></h2><p>{t.aboutText}</p><span>MAHDIEH KAZEMI · FOUNDER</span></div></section><Contact t={t}/></main><Footer t={t}/></div>;
+  return <div className={"site-root "+(lang==="fa"?"is-fa":"is-en")}><Navbar t={t} lang={lang} setLang={setLang}/><main><Hero t={t}/><StudioIntro t={t}/><Solutions t={t}/><Product t={t}/><Portfolio t={t}/><CaseStudy t={t} lang={lang}/><BusinessModel t={t}/><Approach t={t}/><section className="founder-section section-wrap"><div className="founder-mark reveal">M<span>K</span></div><div className="founder-copy reveal"><div className="section-kicker">{t.aboutKicker}</div><h2>{t.aboutTitleA}<br/><em>{t.aboutTitleB}</em></h2><p>{t.aboutText}</p><span>MAHDIEH KAZEMI · FOUNDER</span></div></section><Contact t={t}/></main><Footer t={t}/></div>;
 }
