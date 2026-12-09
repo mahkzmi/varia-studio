@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://variastudio.vercel.app/sitemap.xml
+Sitemap: https://varia-studio.onrender.com/sitemap.xml
