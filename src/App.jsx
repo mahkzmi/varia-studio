@@ -34,7 +34,7 @@ const copy = {
     saasTitle: "01 / PRODUCT SUBSCRIPTIONS", saasText: "Our own digital tools are designed to become accessible, repeatable products. VariaJarvis is the first product in this direction.",
     b2bTitle: "02 / B2B ENGAGEMENTS", b2bText: "For organizations with a specific challenge, we offer scoped technical work with agreed deliverables, timelines and acceptance criteria.",
     engagementTypes: [["Data & Feasibility Sprint", "Assess the problem, available data, constraints and technical feasibility."], ["Applied Prototype Sprint", "Build a bounded proof of concept to test a specific workflow or technical assumption."], ["Technical Delivery Partnership", "Deliver agreed software and data-system components in defined milestones."]],
-    modelNote: "We do not promise production readiness, field performance or measurable impact before the relevant evidence exists."
+    modelNote: "We do not promise production readiness, field performance or measurable impact before the relevant evidence exists.",
     eyebrow: "INDEPENDENT AGRICULTURAL TECHNOLOGY STUDIO",
     heroA: "Science into",
     heroB: "working systems.",
@@ -134,7 +134,7 @@ const copy = {
     saasTitle: "۰۱ / اشتراک محصولات", saasText: "ابزارهای دیجیتال خودمان را به‌عنوان محصولاتی قابل دسترس و تکرارپذیر توسعه می‌دهیم. واریا جرویس نخستین محصول این مسیر است.",
     b2bTitle: "۰۲ / همکاری سازمانی", b2bText: "برای سازمان‌هایی که مسئله مشخصی دارند، خدمات فنی با خروجی، زمان‌بندی و معیار پذیرش توافق‌شده تعریف می‌کنیم.",
     engagementTypes: [["ارزیابی داده و امکان‌سنجی", "بررسی مسئله، داده‌های موجود، محدودیت‌ها و امکان‌پذیری فنی."], ["نمونه‌سازی کاربردی", "ساخت نمونه اولیه محدود برای آزمودن یک جریان کار یا فرضیه فنی مشخص."], ["همکاری در تحویل فنی", "تحویل اجزای توافق‌شده نرم‌افزار و سامانه داده در نقاط عطف مشخص."]],
-    modelNote: "پیش از وجود شواهد مرتبط، آمادگی تولید، عملکرد میدانی یا اثر قابل اندازه‌گیری را تضمین نمی‌کنیم."
+    modelNote: "پیش از وجود شواهد مرتبط، آمادگی تولید، عملکرد میدانی یا اثر قابل اندازه‌گیری را تضمین نمی‌کنیم.",
     eyebrow: "استودیوی مستقل فناوری کشاورزی",
     heroA: "علم، به",
     heroB: "راهکارهای عملی.",
