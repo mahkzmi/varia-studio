@@ -7,7 +7,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: "index.html",
-        workflowFriction: "workflow-friction-index.html"
+        workflowFriction: "workflow-friction-index.html",
+        workflowFrictionClean: "workflow-friction-index/index.html"
       }
     }
   }
