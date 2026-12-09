@@ -385,11 +385,11 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-    document.title = lang === "fa" ? "واریا استودیو | فناوری کاربردی کشاورزی" : "Varia Studio | Applied Agricultural Technology";
+    document.title = lang === "fa" ? "واریا استودیو | استودیوی فناوری کشاورزی" : "Varia Studio | Agricultural Technology Studio";
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = lang === "fa"
-      ? "واریا استودیو، استودیوی مستقل فناوری کشاورزی؛ علم، داده و نرم‌افزار برای راهکارهای کاربردی در کشاورزی."
-      : "Varia Studio is an independent agricultural technology studio building practical digital tools through science, data and software.";
+      ? "واریا استودیو، استودیوی مستقل فناوری کشاورزی؛ توسعه محصولات دیجیتال علمی و راهکارهای داده‌محور برای کشاورزی."
+      : "Varia Studio is an independent agricultural technology studio building science-driven digital products and practical data solutions for agriculture.";
   },[lang]);
   useEffect(() => {
     const nodes = document.querySelectorAll(".reveal");
