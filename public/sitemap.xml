@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://variastudio.vercel.app/</loc>
+    <loc>https://varia-studio.onrender.com/</loc>
+  </url>
+  <url>
+    <loc>https://varia-studio.onrender.com/workflow-friction-index</loc>
   </url>
 </urlset>
