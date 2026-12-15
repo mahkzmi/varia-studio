@@ -165,7 +165,9 @@ export default function App(){
  const [lang,setLang]=useState(()=>localStorage.getItem("varia_lang")||"en");
  const [path,setPath]=useState(location.pathname.replace(/\/+$/,"")||"/");
  const [articleItems,setArticleItems]=useState(articles);
- const [productItems,setProductItems]=useState(products);\n const [caseItems,setCaseItems]=useState([]);\n const [resourceItems,setResourceItems]=useState([]);
+ const [productItems,setProductItems]=useState(products);
+ const [caseItems,setCaseItems]=useState([]);
+ const [resourceItems,setResourceItems]=useState([]);
  const t=T[lang];
  useEffect(()=>{const onPop=()=>setPath(location.pathname.replace(/\/+$/,"")||"/");window.addEventListener("popstate",onPop);return()=>window.removeEventListener("popstate",onPop)},[]);
  useEffect(()=>{if(!isSupabaseConfigured)return;let active=true;const load=async()=>{try{const [a,p,c,r]=await Promise.all([supabase.from("articles").select("*").eq("status","published").order("published_at",{ascending:false}),supabase.from("products").select("*").eq("status","published").order("updated_at",{ascending:false}),supabase.from("case_studies").select("*").eq("status","published").order("published_at",{ascending:false}),supabase.from("resources").select("*").eq("status","published").order("updated_at",{ascending:false})]);if(!active)return;if(a.data?.length)setArticleItems(a.data);if(c.data?.length)setCaseItems(c.data);if(r.data?.length)setResourceItems(r.data);if(p.data?.length)setProductItems(p.data.map(row=>{const slug=row.slug||row.id;const isVision=slug.includes("vision");const isCarbon=slug.includes("carbon");return {...row,id:slug,name:row.title_en||row.title_fa,sub:row.product_type||"Digital product",icon:isVision?ScanSearch:isCarbon?Leaf:Sprout,status:isVision?"experimental":isCarbon?"research":"live",statusKey:isVision?"statusVision":isCarbon?"statusCarbon":"statusJarvis",detail:isVision?"visionDetail":isCarbon?"carbonDetail":"jarvisDetail",tags:[row.product_type||"Digital tool"]};}));}catch(error){console.error("Varia CMS content could not be loaded.",error);}};load();return()=>{active=false;}},[]);
