@@ -41,10 +41,10 @@ const copy = {
       ["Who does Varia work with?","Agribusinesses, AgTech companies, environmental consultancies, research groups, land and asset managers, and organisations working with agricultural or geospatial data."],
       ["Can you take on a pilot or a larger contract?","Yes. We prefer a paid, clearly bounded pilot first when technical or data uncertainty is material. Larger implementation follows when scope and evidence are clear."],
       ["Do you guarantee model accuracy or environmental outcomes?","No blanket guarantees. Metrics, validation data, limitations and acceptance criteria are agreed for each project. Research prototypes are never presented as field-validated products."],
-      ["How do international projects and payment work?","Projects are handled remotely and scoped by email. Digital-asset settlement can be arranged by prior agreement, subject to the selected network, asset, applicable law and compliance requirements."],
+      ["How do international projects and payment work?","Projects are scoped remotely by email. All project payments are settled in digital assets; the asset and network are agreed before work begins, subject to applicable law and compliance requirements."],
       ["How do I start?","Email a short description of the operational problem, available data, intended outcome and timeline. We will reply with the most practical next step."]
     ],
-    contactLabel:"HAVE A CHALLENGE WORTH SOLVING?",contactTitle:"Let's make the next\ndecision a better one.",contactText:"Tell us what you are trying to improve, what data you have and what a useful result would look like. We work internationally and start with email.",email:"EMAIL THE STUDIO",linkedin:"FOUNDER ON LINKEDIN",crypto:"International projects · Digital-asset settlement by agreement",
+    contactLabel:"HAVE A CHALLENGE WORTH SOLVING?",contactTitle:"Let's make the next\ndecision a better one.",contactText:"Tell us what you are trying to improve, what data you have and what a useful result would look like. We work internationally and start with email.",email:"EMAIL THE STUDIO",linkedin:"FOUNDER ON LINKEDIN",crypto:"International projects · Crypto-only settlement",
     footer:"SOIL · GEOSPATIAL INTELLIGENCE · APPLIED AI",disclaimer:"Research-stage products are identified as such. Project performance and outcomes are validated against agreed evidence."
   },
   fa: {
@@ -79,10 +79,10 @@ const copy = {
       ["واریا با چه مجموعه‌هایی کار می‌کند؟","شرکت‌های کشاورزی، کسب‌وکارهای AgTech، مشاوران محیط‌زیست، گروه‌های پژوهشی، مدیران زمین و دارایی و سازمان‌های فعال در داده‌های کشاورزی و مکانی."],
       ["پایلوت یا قرارداد بزرگ می‌پذیرید؟","بله. وقتی عدم قطعیت فنی یا داده‌ای بالاست، ابتدا پایلوت پولی و محدود را ترجیح می‌دهیم. اجرای بزرگ‌تر پس از روشن شدن دامنه و شواهد انجام می‌شود."],
       ["دقت مدل یا نتایج محیط‌زیستی را تضمین می‌کنید؟","تضمین کلی نمی‌دهیم. معیارها، داده اعتبارسنجی، محدودیت‌ها و شرایط پذیرش برای هر پروژه توافق می‌شوند. نمونه‌های پژوهشی را محصول اعتبارسنجی‌شده در مزرعه معرفی نمی‌کنیم."],
-      ["پرداخت پروژه‌های بین‌المللی چگونه است؟","پروژه‌ها از راه دور و از طریق ایمیل تعریف می‌شوند. تسویه با دارایی دیجیتال با توافق قبلی و با رعایت شبکه، دارایی، قوانین و الزامات انطباق قابل هماهنگی است."],
+      ["پرداخت پروژه‌های بین‌المللی چگونه است؟","پروژه‌ها از راه دور و از طریق ایمیل تعریف می‌شوند. تمام پرداخت‌های پروژه با دارایی دیجیتال انجام می‌شوند؛ نوع دارایی و شبکه پیش از شروع کار توافق می‌شود و تابع قوانین و الزامات انطباق است."],
       ["چطور شروع کنم؟","شرح کوتاهی از مسئله عملیاتی، داده‌های موجود، نتیجه مورد انتظار و زمان‌بندی را ایمیل کنید. مناسب‌ترین گام بعدی را پیشنهاد می‌دهیم."]
     ],
-    contactLabel:"مسئله‌ای دارید که ارزش حل کردن داشته باشد؟",contactTitle:"بیایید تصمیم بعدی را\nبهتر بگیریم.",contactText:"بگویید چه چیزی را می‌خواهید بهبود دهید، چه داده‌ای دارید و نتیجه مفید از نظر شما چیست. بین‌المللی کار می‌کنیم و ارتباط را با ایمیل شروع می‌کنیم.",email:"ارسال ایمیل به استودیو",linkedin:"لینکدین بنیان‌گذار",crypto:"پروژه‌های بین‌المللی · تسویه با دارایی دیجیتال با توافق",
+    contactLabel:"مسئله‌ای دارید که ارزش حل کردن داشته باشد؟",contactTitle:"بیایید تصمیم بعدی را\nبهتر بگیریم.",contactText:"بگویید چه چیزی را می‌خواهید بهبود دهید، چه داده‌ای دارید و نتیجه مفید از نظر شما چیست. بین‌المللی کار می‌کنیم و ارتباط را با ایمیل شروع می‌کنیم.",email:"ارسال ایمیل به استودیو",linkedin:"لینکدین بنیان‌گذار",crypto:"پروژه‌های بین‌المللی · پرداخت صرفاً با کریپتو",
     footer:"خاک · هوشمندی مکانی · هوش مصنوعی کاربردی",disclaimer:"محصولات پژوهشی با همین عنوان معرفی می‌شوند. عملکرد و نتایج پروژه‌ها بر اساس شواهد توافق‌شده اعتبارسنجی می‌شوند."
   }
 };
