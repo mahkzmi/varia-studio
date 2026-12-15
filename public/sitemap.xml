@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://varia-studio.onrender.com/</loc>
-  </url>
-  <url>
-    <loc>https://varia-studio.onrender.com/workflow-friction-index</loc>
-  </url>
+  <url><loc>https://variastudio.vercel.app/</loc></url>
+  <url><loc>https://variastudio.vercel.app/solutions</loc></url>
+  <url><loc>https://variastudio.vercel.app/products</loc></url>
+  <url><loc>https://variastudio.vercel.app/products/varia-vision</loc></url>
+  <url><loc>https://variastudio.vercel.app/products/varia-carbon</loc></url>
+  <url><loc>https://variastudio.vercel.app/products/varia-jarvis</loc></url>
+  <url><loc>https://variastudio.vercel.app/case-studies</loc></url>
+  <url><loc>https://variastudio.vercel.app/resources</loc></url>
+  <url><loc>https://variastudio.vercel.app/journal</loc></url>
+  <url><loc>https://variastudio.vercel.app/journal/drone-imagery-assessment</loc></url>
+  <url><loc>https://variastudio.vercel.app/journal/soil-carbon-estimates</loc></url>
+  <url><loc>https://variastudio.vercel.app/journal/field-data-to-tools</loc></url>
+  <url><loc>https://variastudio.vercel.app/contact</loc></url>
 </urlset>
