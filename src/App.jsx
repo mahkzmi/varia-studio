@@ -167,7 +167,8 @@ export default function App(){
  const t=T[lang];
  useEffect(()=>{const onPop=()=>setPath(location.pathname.replace(/\/+$/,"")||"/");window.addEventListener("popstate",onPop);return()=>window.removeEventListener("popstate",onPop)},[]);
  useEffect(()=>{localStorage.setItem("varia_lang",lang);document.documentElement.lang=lang;document.documentElement.dir=lang==="fa"?"rtl":"ltr";document.title=(path==="/"?"Varia Studio | Agricultural Technology": "Varia Studio | "+path.split("/").filter(Boolean).join(" · "));window.scrollTo(0,0)},[lang,path]);
- if(path==="/admin")return <Admin/>;\n if(path==="/workflow-friction-index")return <WorkflowFriction/>;
+ if(path==="/admin")return <Admin/>;
+ if(path==="/workflow-friction-index")return <WorkflowFriction/>;
  let page;
  if(path==="/")page=<Home t={t} lang={lang} articleItems={articleItems}/>;
  else if(path==="/solutions")page=<Solutions t={t}/>;
