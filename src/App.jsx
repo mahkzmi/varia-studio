@@ -1,404 +1,183 @@
 import { useEffect, useState } from "react";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Droplets,
-  ExternalLink, FlaskConical, Globe2, Leaf, Mail, Menu, MoveUpRight,
-  Sprout, Waves, X
+  ArrowRight, ArrowUpRight, Check, ChevronDown, Download, FileText, Globe2,
+  Leaf, Menu, Microscope, Sprout, X, Mail, Linkedin, ExternalLink,
+  Database, ScanSearch, Layers3, BookOpen, ShoppingBag, FlaskConical,
+  Compass, ShieldCheck, MoveUpRight
 } from "lucide-react";
 import WorkflowFriction from "./WorkflowFriction.jsx";
 
-const JARVIS_URL = "https://variajarvis-preview.vercel.app";
 const EMAIL = "mah.kzmi21@gmail.com";
-const X_URL = "https://x.com/thevaria_studio";
+const LINKEDIN = "https://www.linkedin.com/";
+const JARVIS = "https://variajarvis-preview.vercel.app";
+const GUIDE = "/downloads/varia-carbon-program-eligibility-guide.pdf";
 
-const copy = {
-  en: {
-    nav: [["Studio", "#studio"], ["Solutions", "#solutions"], ["Product", "#product"], ["Portfolio", "#portfolio"], ["Case study", "#case-study"], ["Approach", "#approach"]],
-    contact: "Start a conversation",
-    solutionsKicker: "WHAT WE DO", solutionsTitleA: "Focused expertise.", solutionsTitleB: "Practical delivery.",
-    solutionsIntro: "We combine agricultural context with data and software engineering. Every engagement starts with a defined problem, a realistic scope and clear acceptance criteria.",
-    solutions: [
-      ["01", "Agricultural data systems", "Turn fragmented agricultural and environmental data into structured, usable workflows.", ["Data pipelines and integration", "Dashboards and decision-support tools", "Data quality and feasibility reviews"]],
-      ["02", "Applied AI & computer vision", "Evaluate where machine learning can help — then build and test a focused prototype.", ["Use-case and dataset assessment", "Model evaluation and prototyping", "Integration planning and technical review"]],
-      ["03", "Digital product development", "Design and develop practical software around real agricultural operations.", ["Product discovery and requirements", "Web tools, APIs and prototypes", "Technical delivery with defined milestones"]]
-    ],
-    portfolioKicker: "OUR PROJECTS", portfolioTitleA: "One flagship product.", portfolioTitleB: "Two research directions.",
-    portfolioIntro: "Our portfolio is deliberately focused. VariaJarvis is the active flagship product; VariaVision and VariaCarbon are research and development initiatives at earlier validation stages.",
-    visionTitle: "VariaVision", visionSubtitle: "Crop Intelligence · Computer Vision",
-    visionText: "An experimental computer-vision initiative exploring crop and weed detection in aerial agricultural imagery. The existing prototype is an internal technical asset, not a field-validated commercial system.",
-    visionStatus: "EXPERIMENTAL PROTOTYPE · NOT FIELD-VALIDATED",
-    carbonTitle: "VariaCarbon", carbonSubtitle: "Soil Intelligence · Soil Carbon",
-    carbonText: "A research direction exploring soil organic carbon estimation and digital soil mapping using environmental and geospatial data. It is not currently offered as a commercial product or carbon-accounting service.",
-    carbonStatus: "RESEARCH DIRECTION · FEASIBILITY TO BE ESTABLISHED",
-    modelKicker: "HOW WE WORK WITH CLIENTS", modelTitleA: "Products that scale.", modelTitleB: "Projects that solve.",
-    modelIntro: "Varia Studio is designed around a hybrid business model: subscription-based digital products alongside carefully scoped B2B research and technology engagements.",
-    saasTitle: "01 / PRODUCT SUBSCRIPTIONS", saasText: "The current VariaJarvis v1 is a free web calculator. We are exploring subscription-based access for future expanded product capabilities, subject to user needs and validation.",
-    b2bTitle: "02 / B2B ENGAGEMENTS", b2bText: "For organizations with a specific challenge, we offer scoped technical work with agreed deliverables, timelines and acceptance criteria.",
-    engagementTypes: [["Data & Feasibility Sprint", "Assess the problem, available data, constraints and technical feasibility."], ["Applied Prototype Sprint", "Build a bounded proof of concept to test a specific workflow or technical assumption."], ["Technical Delivery Partnership", "Deliver agreed software and data-system components in defined milestones."]],
-    modelNote: "We do not promise production readiness, field performance or measurable impact before the relevant evidence exists.",
-    eyebrow: "INDEPENDENT AGRICULTURAL TECHNOLOGY STUDIO",
-    heroA: "Science into",
-    heroB: "working systems.",
-    heroLead: "We build practical digital tools for agriculture — bringing scientific thinking, data and software together to make complex work clearer and more useful.",
-    explore: "Explore VariaJarvis",
-    ourApproach: "How we work",
-    location: "FOUNDER-LED · FROM IRAN · FOR THE WORLD",
-    signal: "A focused studio. A real problem. Useful technology.",
-    introKicker: "THE STUDIO",
-    introTitleA: "Grounded in science.",
-    introTitleB: "Designed for practice.",
-    introText: "Varia Studio is an independent, founder-led agricultural technology studio founded by Mahdieh Kazemi. We focus on the space between agricultural knowledge and practical digital tools — starting with irrigation.",
-    principle1: "Start with a real workflow",
-    principle2: "Make assumptions visible",
-    principle3: "Build only what the evidence supports",
-    productKicker: "01 / FLAGSHIP PRODUCT",
-    productLabel: "FREE WEB TOOL",
-    productTitle: "VariaJarvis",
-    productSubtitle: "Drip irrigation runtime calculator",
-    productText: "Turn a defined water target into a clear irrigation runtime. VariaJarvis calculates the gross water volume and run time for a drip-irrigated zone using emitter count, measured flow, application efficiency and the number of plants operating together.",
-    productNote: "A practical calculation tool — not an autonomous irrigation adviser.",
-    productInputs: ["Net water target per plant", "Emitters per plant & measured flow", "Application efficiency", "Plants running in one zone"],
-    productOutputs: ["Gross water volume", "Total zone flow", "Runtime rounded up to a full minute"],
-    openTool: "Open the free calculator",
-    seeEvidence: "See the research reconstruction",
-    caseKicker: "02 / RESEARCH NOTE",
-    caseTitleA: "A calculation grounded",
-    caseTitleB: "in published field research.",
-    caseIntro: "We reconstructed an irrigation-runtime example using parameters reported in a peer-reviewed date-palm field study from King Faisal University, Saudi Arabia.",
-    studyTag: "PUBLISHED-DATA CASE STUDY",
-    studyPlace: "Hofuf, Saudi Arabia",
-    studyCrop: "Khalas date palm · 13-year-old trees",
-    studyPeriod: "2020–2021",
-    sourceTitle: "Source configuration",
-    sourceRows: [["Trees in experiment", "24"], ["Emitters per palm", "6"], ["Nominal emitter flow", "30 L/h"], ["Nominal flow per palm", "180 L/h"], ["Mean crop coefficient (Kc)", "0.95"], ["July reference ET (ETo)", "9.43 mm/day"], ["Mean target area", "25.52 m²/palm"]],
-    calcTitle: "Reconstructed runtime",
-    calcText: "Using ETc = Kc × ETo and the reported target area, the reconstructed net daily water target is 228.62 L per palm at 100% ETc. For this demonstration, application efficiency is explicitly assumed to be 100% because the paper does not provide a suitable measured value.",
-    treatment: "Irrigation treatment",
-    netTarget: "Net target / palm / day",
-    runtime: "Calculated runtime",
-    note50: "50% ETc",
-    note75: "75% ETc",
-    note100: "100% ETc",
-    publishedTitle: "What the paper reports",
-    publishedText: "Cumulative applied irrigation water over the study seasons was reported as follows. These are experimental treatment results — not savings produced by VariaJarvis.",
-    waterApplied: "Cumulative applied water",
-    limitationsTitle: "Evidence, with its limits.",
-    limitations: [
-      "The article reports field-study parameters, but does not publish raw daily time series or actual start/stop times for each irrigation event.",
-      "We therefore cannot calculate software error against an observed runtime benchmark.",
-      "The 100% application-efficiency value is an illustrative assumption, not a measured result from the paper.",
-      "The study concerns Khalas date palms in Hofuf — not Mazafati palms in Bam."
-    ],
-    caseConclusion: "What this case demonstrates: a transparent, independently reproducible conversion from a defined water target to a drip-system runtime. It does not establish water savings, yield gains or agronomic recommendation accuracy.",
-    sourceLink: "Read the peer-reviewed paper",
-    approachKicker: "03 / HOW WE WORK",
-    approachTitleA: "Small steps.",
-    approachTitleB: "Clear evidence.",
-    approachText: "We keep the scope deliberate: understand the operational question, make the inputs explicit, then build and test the smallest useful solution.",
-    steps: [["01", "Understand", "Define the user, workflow and decision that needs support."], ["02", "Ground", "Review the data, assumptions, constraints and scientific basis."], ["03", "Build", "Create a focused tool with transparent inputs and outputs."], ["04", "Validate", "Compare against independent calculations and real-world evidence where available."]],
-    aboutKicker: "04 / THE FOUNDER",
-    aboutTitleA: "Independent by design.",
-    aboutTitleB: "Collaborative by nature.",
-    aboutText: "Varia Studio is led by Mahdieh Kazemi, whose academic background is in soil resource management and land evaluation. The studio works with specialist collaborators when a project needs additional expertise. We value clear scope, honest limitations and technology that serves a real agricultural workflow.",
-    contactKicker: "LET’S TALK",
-    contactTitleA: "Have an agricultural",
-    contactTitleB: "problem worth solving?",
-    contactText: "Tell us about the workflow, the data you have and the outcome you need. We’ll start with a focused conversation.",
-    emailLabel: "EMAIL",
-    socialLabel: "FOLLOW THE STUDIO",
-    footerLine: "Agricultural science · Data · Practical software",
-    disclaimer: "VariaJarvis v1 is a drip irrigation runtime calculator. It does not determine crop water needs or issue irrigation prescriptions.",
-    menu: "Open navigation",
-    close: "Close navigation",
-    scroll: "SCROLL TO EXPLORE"
-  },
-  fa: {
-    nav: [["استودیو", "#studio"], ["راهکارها", "#solutions"], ["محصول", "#product"], ["پروژه‌ها", "#portfolio"], ["مطالعه موردی", "#case-study"], ["روش کار", "#approach"]],
-    contact: "شروع گفتگو",
-    solutionsKicker: "حوزه فعالیت ما", solutionsTitleA: "تخصص متمرکز.", solutionsTitleB: "اجرای کاربردی.",
-    solutionsIntro: "ما زمینه کشاورزی را با مهندسی داده و نرم‌افزار پیوند می‌دهیم. هر همکاری با مسئله‌ای مشخص، دامنه‌ای واقع‌بینانه و معیارهای پذیرش روشن آغاز می‌شود.",
-    solutions: [
-      ["۰۱", "سامانه‌های داده کشاورزی", "داده‌های پراکنده کشاورزی و محیطی را به جریان‌های کاری ساختاریافته و قابل استفاده تبدیل می‌کنیم.", ["خطوط پردازش و یکپارچه‌سازی داده", "داشبورد و ابزارهای پشتیبان تصمیم", "ارزیابی کیفیت داده و امکان‌سنجی"]],
-      ["۰۲", "هوش مصنوعی کاربردی و بینایی ماشین", "بررسی می‌کنیم یادگیری ماشین کجا مفید است؛ سپس نمونه‌ای متمرکز می‌سازیم و می‌سنجیم.", ["ارزیابی مسئله و مجموعه‌داده", "ارزیابی مدل و نمونه‌سازی", "بررسی فنی و برنامه‌ریزی یکپارچه‌سازی"]],
-      ["۰۳", "توسعه محصولات دیجیتال", "نرم‌افزارهای کاربردی را بر اساس عملیات و نیازهای واقعی کشاورزی طراحی و توسعه می‌دهیم.", ["شناخت محصول و نیازمندی‌ها", "ابزارهای وب، API و نمونه اولیه", "تحویل فنی با نقاط عطف مشخص"]]
-    ],
-    portfolioKicker: "پروژه‌های ما", portfolioTitleA: "یک محصول پرچم‌دار.", portfolioTitleB: "دو مسیر پژوهش و توسعه.",
-    portfolioIntro: "سبد پروژه‌های ما آگاهانه متمرکز است. واریا جرویس محصول پرچم‌دار و فعال ماست؛ واریا ویژن و واریا کربن ابتکارهای پژوهش و توسعه در مراحل ابتدایی‌تر اعتبارسنجی‌اند.",
-    visionTitle: "VariaVision", visionSubtitle: "هوشمندی محصول · بینایی ماشین",
-    visionText: "ابتکاری آزمایشی در حوزه بینایی ماشین برای بررسی تشخیص محصول و علف هرز در تصاویر هوایی کشاورزی. نمونه فعلی یک دارایی فنی داخلی است و سامانه تجاری اعتبارسنجی‌شده در مزرعه محسوب نمی‌شود.",
-    visionStatus: "نمونه اولیه آزمایشی · فاقد اعتبارسنجی میدانی",
-    carbonTitle: "VariaCarbon", carbonSubtitle: "هوشمندی خاک · کربن آلی خاک",
-    carbonText: "مسیر پژوهشی برای بررسی برآورد کربن آلی خاک و نقشه‌سازی دیجیتال خاک با استفاده از داده‌های محیطی و مکانی. این پروژه در حال حاضر محصول تجاری یا خدمت حسابداری کربن نیست.",
-    carbonStatus: "مسیر پژوهشی · نیازمند امکان‌سنجی",
-    modelKicker: "مدل همکاری با مشتریان", modelTitleA: "محصولاتی برای توسعه‌پذیری.", modelTitleB: "پروژه‌هایی برای حل مسئله.",
-    modelIntro: "مدل کسب‌وکار واریا استودیو بر پایه ساختاری ترکیبی طراحی شده است: محصولات دیجیتال اشتراکی در کنار همکاری‌های تخصصی و دارای دامنه مشخص در حوزه فناوری و پژوهش برای سازمان‌ها.",
-    saasTitle: "۰۱ / اشتراک محصولات", saasText: "نسخه فعلی VariaJarvis یک محاسبه‌گر رایگان تحت وب است. توسعه قابلیت‌های پیشرفته‌تر و دسترسی اشتراکی به آن، پس از بررسی نیاز کاربران و اعتبارسنجی انجام خواهد شد.",
-    b2bTitle: "۰۲ / همکاری سازمانی", b2bText: "برای سازمان‌هایی که مسئله مشخصی دارند، خدمات فنی با خروجی، زمان‌بندی و معیار پذیرش توافق‌شده تعریف می‌کنیم.",
-    engagementTypes: [["ارزیابی داده و امکان‌سنجی", "بررسی مسئله، داده‌های موجود، محدودیت‌ها و امکان‌پذیری فنی."], ["نمونه‌سازی کاربردی", "ساخت نمونه اولیه محدود برای آزمودن یک جریان کار یا فرضیه فنی مشخص."], ["همکاری در تحویل فنی", "تحویل اجزای توافق‌شده نرم‌افزار و سامانه داده در نقاط عطف مشخص."]],
-    modelNote: "پیش از وجود شواهد مرتبط، آمادگی تولید، عملکرد میدانی یا اثر قابل اندازه‌گیری را تضمین نمی‌کنیم.",
-    eyebrow: "استودیوی مستقل فناوری کشاورزی",
-    heroA: "علم، به",
-    heroB: "راهکارهای عملی.",
-    heroLead: "ما ابزارهای دیجیتال کاربردی برای کشاورزی می‌سازیم؛ با پیوند دادن تفکر علمی، داده و نرم‌افزار برای ساده‌تر و مفیدتر کردن مسائل پیچیده.",
-    explore: "آشنایی با واریا جرویس",
-    ourApproach: "روش کار ما",
-    location: "بنیان‌گذارمحور · از ایران · برای جهان",
-    signal: "استودیویی متمرکز. مسئله‌ای واقعی. فناوری کاربردی.",
-    introKicker: "درباره استودیو",
-    introTitleA: "ریشه در علم.",
-    introTitleB: "طراحی‌شده برای عمل.",
-    introText: "واریا استودیو یک استودیوی مستقل و بنیان‌گذارمحور در حوزه فناوری کشاورزی است که به بنیان‌گذاری مهدیه کاظمی شکل گرفته است. تمرکز ما بر فاصله میان دانش کشاورزی و ابزارهای دیجیتال کاربردی است؛ و نقطه شروعمان آبیاری است.",
-    principle1: "شروع از یک جریان کار واقعی",
-    principle2: "شفاف‌کردن فرض‌ها",
-    principle3: "ساختن فقط بر پایه شواهد",
-    productKicker: "۰۱ / محصول پرچم‌دار",
-    productLabel: "ابزار رایگان تحت وب",
-    productTitle: "VariaJarvis",
-    productSubtitle: "محاسبه‌گر مدت آبیاری قطره‌ای",
-    productText: "مقدار مشخص آب موردنیاز را به زمان روشن‌بودن سیستم آبیاری تبدیل کنید. واریا جرویس حجم ناخالص آب و مدت آبیاری یک زون را با توجه به تعداد قطره‌چکان، دبی اندازه‌گیری‌شده، راندمان کاربرد و تعداد گیاهان هم‌زمان محاسبه می‌کند.",
-    productNote: "یک ابزار محاسباتی کاربردی؛ نه مشاور خودمختار آبیاری.",
-    productInputs: ["هدف آب خالص برای هر گیاه", "تعداد قطره‌چکان و دبی اندازه‌گیری‌شده", "راندمان کاربرد", "تعداد گیاهان فعال در یک زون"],
-    productOutputs: ["حجم ناخالص آب", "دبی کل زون", "مدت آبیاری با گرد کردن رو به بالا تا دقیقه کامل"],
-    openTool: "بازکردن محاسبه‌گر رایگان",
-    seeEvidence: "مشاهده بازسازی پژوهش",
-    caseKicker: "۰۲ / یادداشت پژوهشی",
-    caseTitleA: "محاسباتی بر پایه",
-    caseTitleB: "پژوهش میدانی منتشرشده.",
-    caseIntro: "یک نمونه محاسبه مدت آبیاری را با استفاده از پارامترهای گزارش‌شده در پژوهش داوری‌شده نخل خرما در دانشگاه ملک فیصل عربستان بازسازی کرده‌ایم.",
-    studyTag: "مطالعه مبتنی بر داده منتشرشده",
-    studyPlace: "احساء، عربستان سعودی",
-    studyCrop: "نخل خرمای خَلاص · درختان ۱۳ ساله",
-    studyPeriod: "۲۰۲۰ تا ۲۰۲۱",
-    sourceTitle: "مشخصات سامانه در پژوهش",
-    sourceRows: [["تعداد نخل در آزمایش", "۲۴"], ["قطره‌چکان هر نخل", "۶ عدد"], ["دبی اسمی هر قطره‌چکان", "۳۰ لیتر/ساعت"], ["دبی اسمی هر نخل", "۱۸۰ لیتر/ساعت"], ["میانگین ضریب گیاهی (Kc)", "۰٫۹۵"], ["تبخیر و تعرق مرجع ژوئیه", "۹٫۴۳ میلی‌متر/روز"], ["میانگین سطح هدف", "۲۵٫۵۲ مترمربع/نخل"]],
-    calcTitle: "بازسازی زمان آبیاری",
-    calcText: "با رابطه ETc = Kc × ETo و سطح هدف گزارش‌شده، آب خالص محاسبه‌شده در سطح ۱۰۰٪ ETc برابر ۲۲۸٫۶۲ لیتر به‌ازای هر نخل در روز است. در این مثال، راندمان کاربرد به‌صراحت ۱۰۰٪ فرض شده؛ زیرا مقاله مقدار اندازه‌گیری‌شده مناسبی برای این محاسبه ارائه نمی‌کند.",
-    treatment: "تیمار آبیاری",
-    netTarget: "آب خالص / نخل / روز",
-    runtime: "زمان محاسبه‌شده",
-    note50: "۵۰٪ ETc",
-    note75: "۷۵٪ ETc",
-    note100: "۱۰۰٪ ETc",
-    publishedTitle: "آنچه مقاله گزارش می‌کند",
-    publishedText: "حجم تجمعی آب آبیاری اعمال‌شده در دوره پژوهش به شکل زیر گزارش شده است. این اعداد نتایج تیمارهای آزمایشی‌اند، نه صرفه‌جویی ایجادشده توسط واریا جرویس.",
-    waterApplied: "آب تجمعی اعمال‌شده",
-    limitationsTitle: "شواهد، همراه با محدودیت‌ها.",
-    limitations: [
-      "مقاله پارامترهای آزمایش میدانی را گزارش می‌کند، اما سری زمانی خام روزانه یا زمان شروع و پایان هر نوبت آبیاری را منتشر نکرده است.",
-      "بنابراین امکان محاسبه خطای نرم‌افزار در مقایسه با زمان واقعی ثبت‌شده وجود ندارد.",
-      "راندمان کاربرد ۱۰۰٪ یک فرض نمایشی است و نتیجه اندازه‌گیری‌شده مقاله نیست.",
-      "پژوهش درباره نخل خَلاص در احساء است، نه نخل مضافتی در بم."
-    ],
-    caseConclusion: "این مطالعه چه چیزی را نشان می‌دهد؟ تبدیل شفاف و بازتولیدپذیر یک هدف مشخص آب به زمان کارکرد سامانه قطره‌ای. این مطالعه صرفه‌جویی آب، افزایش عملکرد یا دقت توصیه‌های زراعی را اثبات نمی‌کند.",
-    sourceLink: "مطالعه مقاله علمی داوری‌شده",
-    approachKicker: "۰۳ / روش کار",
-    approachTitleA: "گام‌های کوچک.",
-    approachTitleB: "شواهد روشن.",
-    approachText: "دامنه کار را آگاهانه محدود نگه می‌داریم: مسئله عملیاتی را می‌فهمیم، ورودی‌ها و فرض‌ها را شفاف می‌کنیم و سپس کوچک‌ترین راهکار مفید را می‌سازیم و می‌سنجیم.",
-    steps: [["۰۱", "شناخت", "کاربر، جریان کار و تصمیمی را که نیاز به پشتیبانی دارد مشخص می‌کنیم."], ["۰۲", "اتکا به داده", "داده‌ها، فرض‌ها، محدودیت‌ها و مبنای علمی را بررسی می‌کنیم."], ["۰۳", "ساخت", "ابزاری متمرکز با ورودی‌ها و خروجی‌های شفاف توسعه می‌دهیم."], ["۰۴", "اعتبارسنجی", "در صورت وجود، نتیجه را با محاسبات مستقل و شواهد دنیای واقعی مقایسه می‌کنیم."]],
-    aboutKicker: "۰۴ / بنیان‌گذار",
-    aboutTitleA: "مستقل در ساختار.",
-    aboutTitleB: "مشارکتی در اجرا.",
-    aboutText: "واریا استودیو به رهبری مهدیه کاظمی فعالیت می‌کند؛ با پیشینه دانشگاهی در مدیریت منابع خاک، ارزیابی و تناسب اراضی. استودیو در پروژه‌هایی که به تخصص تکمیلی نیاز دارند با همکاران متخصص همکاری می‌کند. برای ما دامنه روشن، بیان صادقانه محدودیت‌ها و فناوری در خدمت جریان کار واقعی کشاورزی اهمیت دارد.",
-    contactKicker: "در ارتباط باشیم",
-    contactTitleA: "مسئله‌ای در کشاورزی",
-    contactTitleB: "برای حل‌کردن دارید؟",
-    contactText: "از جریان کار، داده‌های در دسترس و نتیجه‌ای که نیاز دارید برایمان بنویسید. گفتگو را با یک گفتگوی متمرکز آغاز می‌کنیم.",
-    emailLabel: "ایمیل",
-    socialLabel: "شبکه اجتماعی استودیو",
-    footerLine: "علم کشاورزی · داده · نرم‌افزار کاربردی",
-    disclaimer: "نسخه اول واریا جرویس، محاسبه‌گر مدت آبیاری قطره‌ای است. این ابزار نیاز آبی گیاه را تعیین نمی‌کند و توصیه آبیاری صادر نمی‌کند.",
-    menu: "بازکردن منو",
-    close: "بستن منو",
-    scroll: "برای کاوش پیمایش کنید"
-  }
+const T = {
+ en: {
+  nav:[["Studio","/"],["Solutions","/solutions"],["Products","/products"],["Case studies","/case-studies"],["Resources","/resources"],["Journal","/journal"]],
+  cta:"Discuss a project", eyebrow:"INDEPENDENT AGRICULTURAL TECHNOLOGY STUDIO",
+  hero1:"Agricultural insight.",hero2:"Built into useful technology.",
+  lead:"We help AgTech teams turn field imagery, environmental data and complex workflows into practical software, analysis and decision-support tools.",
+  primary:"Explore our work",secondary:"Start a conversation",from:"FOUNDER-LED · IRAN-BASED · WORKING GLOBALLY",
+  trust:"Scientific context. Clear scope. Evidence-led delivery.",
+  servicesK:"WHAT WE DO",servicesH:"Specialist thinking. Practical delivery.",servicesP:"A focused technical partner for teams building the next generation of agricultural and environmental tools.",
+  s1:"Computer vision & imagery",s1p:"Evaluate and prototype image-based workflows for crop, weed and field intelligence.",s1a:["Aerial imagery assessment","Dataset and annotation review","Model evaluation and prototype development"],
+  s2:"Agricultural data systems",s2p:"Make fragmented field, soil and geospatial data more structured, reliable and useful.",s2a:["Data quality and feasibility","Geospatial workflows and pipelines","Dashboards, APIs and decision tools"],
+  s3:"Digital product engineering",s3p:"Turn a clearly defined operational need into a usable digital product or technical component.",s3a:["Product discovery and scope","Web tools and backend systems","Milestone-based technical delivery"],
+  projectsK:"SELECTED WORK & R&D",projectsH:"A growing portfolio, with honest boundaries.",projectsP:"Our projects span applied tools and research assets. Each is presented with its current validation status.",
+  visionP:"An experimental computer-vision initiative exploring crop and weed detection in aerial agricultural imagery. Available for bounded dataset reviews and technical evaluation engagements.",
+  carbonP:"A research direction exploring soil organic carbon estimation and digital soil mapping from environmental and geospatial data. Not a certified MRV or carbon-credit service.",
+  jarvisP:"A free drip-irrigation runtime calculator that converts a defined water target and measured system inputs into a transparent runtime estimate.",
+  experimental:"EXPERIMENTAL · NOT FIELD-VALIDATED",research:"RESEARCH · VALIDATION IN PROGRESS",live:"FREE WEB TOOL",
+  view:"Explore project",open:"Open calculator",methodK:"HOW WE WORK",methodH:"Start small. Make the evidence visible.",methodP:"We begin with the operational question, inspect the available data and constraints, then agree on a bounded scope and measurable deliverables.",
+  m1:"Understand",m1p:"Define the user, workflow and decision that needs support.",m2:"Assess",m2p:"Review data quality, assumptions, risks and technical feasibility.",m3:"Build",m3p:"Develop the smallest useful tool, prototype or analysis.",m4:"Validate",m4p:"Document what works, what does not and what should happen next.",
+  proofK:"RESEARCH NOTE",proofH:"A transparent calculation, grounded in published field research.",proofP:"We reconstructed an irrigation-runtime example using parameters reported in a peer-reviewed date-palm study. The case documents assumptions and limitations rather than claiming product-generated water savings.",
+  readCase:"Read the case study",resourcesK:"PRACTICAL RESOURCES",resourcesH:"Useful knowledge, made accessible.",resourcesP:"Downloadable guides and field-ready tools are part of the Varia ecosystem. Our first guide helps teams assess carbon-program offers before making a commitment.",
+  guideTitle:"Carbon & Sustainability Program Eligibility Guide",guideDesc:"A practical workbook for assessing program fit, economics, costs and obligations. Focused primarily on US agricultural programs; not a universal eligibility guide.",
+  guideTag:"DIGITAL GUIDE · EARLY ACCESS",guideAction:"Request the guide",freeTag:"FREE TOOL",journalK:"FROM THE JOURNAL",journalH:"Notes from the field of agricultural technology.",journalP:"Research, practical explainers and lessons from building agricultural data products.",
+  contactK:"HAVE A PROJECT IN MIND?",contactH:"Bring us the problem. We’ll help define the next step.",contactP:"Share your workflow, available data and intended outcome. We’ll reply with a practical view of fit, scope and next steps.",
+  email:"Email",linkedin:"LinkedIn",about:"About Varia",footer:"Agricultural science · Data · Practical software",
+  solutionsTitle:"Focused capabilities for complex agricultural workflows.",productsTitle:"Products & technical initiatives",caseTitle:"Case studies & research notes",resourcesTitle:"Guides, tools & downloads",journalTitle:"The Varia journal",
+  statusNote:"We do not claim field validation, production readiness or measurable impact unless the relevant evidence exists.",
+  visionDetail:"Varia Vision explores object detection in aerial crop imagery. The current model and benchmark are internal R&D assets. A paid assessment can review your imagery, annotation quality, task feasibility and evaluation design before a larger build is considered.",
+  carbonDetail:"Varia Carbon explores soil organic carbon estimation and digital soil mapping. Model performance, data provenance, licensing and geographic transferability require further validation before commercial decision-support use.",
+  jarvisDetail:"VariaJarvis is a focused calculator for converting a defined net water target into a drip-zone runtime using emitter count, measured flow, application efficiency and plant count. It is not an autonomous irrigation adviser.",
+  scope:"Current status",statusVision:"Experimental prototype · not field-validated",statusCarbon:"Research direction · feasibility to be established",statusJarvis:"Free web calculator",
+  offer:"Work with Varia",offerP:"For AgTech teams, drone-service providers, GIS and remote-sensing firms, soil and environmental specialists, and research groups.",
+  assessment:"Drone Image Intelligence Assessment",assessmentP:"A bounded review of a representative image sample, data suitability, annotation quality, use-case feasibility and next-step recommendations.",
+  evaluation:"Computer Vision Model Evaluation",evaluationP:"A structured review of a dataset or existing model, including evaluation design, error analysis and a concise technical report.",
+  dataSprint:"Agricultural Data & Feasibility Sprint",dataSprintP:"A practical review of field, soil or geospatial data to identify quality issues, constraints and viable technical directions.",
+  indicative:"Indicative scope and pricing are agreed after reviewing the data. No field performance or production outcome is promised in advance.",
+  case1:"Reconstructing a drip-irrigation runtime from published research",case1p:"A reproducible calculation using published date-palm field-study parameters, with assumptions and evidence limits made explicit.",
+  case2:"Varia Vision: an internal weed-and-crop detection benchmark",case2p:"A technical R&D note describing an experimental model and its current evaluation boundary. Not a customer deployment or independent field trial.",
+  case1tag:"PUBLISHED-DATA RECONSTRUCTION",case2tag:"INTERNAL R&D NOTE",
+  caseLimit:"This work demonstrates a transparent calculation method. It does not establish water savings, yield gains or agronomic recommendation accuracy.",
+  caseVisionLimit:"The reported benchmark is internal validation only. It must not be interpreted as expected field performance or proof of production readiness.",
+  guidePrice:"Early access · $19–27 test price",guideFoot:"Checkout and automatic file delivery are not active yet. Request access by email; payment and delivery terms will be confirmed directly.",
+  blog1:"How to scope a drone-imagery assessment before training a model",blog1p:"A practical checklist for deciding whether aerial imagery is fit for a crop or weed detection task.",
+  blog2:"What a soil-carbon estimate can — and cannot — tell you",blog2p:"A clear distinction between model estimates, measurement, verification and carbon-credit claims.",
+  blog3:"From field data to a useful agricultural tool",blog3p:"Why workflow context, data quality and acceptance criteria matter more than adding another dashboard.",
+  read:"Read article",coming:"Draft in progress",registerTitle:"Get Varia updates",registerP:"Join the mailing list for new guides, tools and research notes. This is an update request, not a user account.",
+  name:"Name",workEmail:"Work email",role:"Your role (optional)",subscribe:"Request updates",privacy:"By submitting, you agree that Varia Studio may use your email to send relevant studio updates. You can opt out at any time.",
+  registerNote:"A full member account, saved purchases and gated downloads are not enabled yet. We will not ask you to create a password until secure account infrastructure is in place.",
+  contactTitle:"Tell us what you are working on",message:"A short description of your project",send:"Prepare email",contactHint:"Your email app will open with the message prepared. No form data is stored on this website.",
+  notFound:"This page could not be found.",back:"Back to home",access:"Request access",downloadUnavailable:"Automatic download is being prepared",
+  articleDisclaimer:"This article is informational and does not replace project-specific technical or agronomic advice."
+ },
+ fa: {
+  nav:[["استودیو","/"],["خدمات","/solutions"],["محصولات","/products"],["مطالعات موردی","/case-studies"],["منابع","/resources"],["وبلاگ","/journal"]],
+  cta:"گفت‌وگو درباره پروژه", eyebrow:"استودیوی مستقل فناوری کشاورزی",
+  hero1:"بینش کشاورزی.",hero2:"تبدیل‌شده به فناوری کاربردی.",
+  lead:"به تیم‌های فناوری کشاورزی کمک می‌کنیم تصاویر مزرعه، داده‌های محیطی و جریان‌های کاری پیچیده را به نرم‌افزار، تحلیل و ابزارهای پشتیبان تصمیم تبدیل کنند.",
+  primary:"مشاهده پروژه‌ها",secondary:"شروع گفتگو",from:"بنیان‌گذارمحور · مستقر در ایران · همکاری بین‌المللی",
+  trust:"شناخت علمی. دامنه روشن. اجرای مبتنی بر شواهد.",
+  servicesK:"حوزه‌های فعالیت",servicesH:"تخصص فنی، با خروجی کاربردی.",servicesP:"شریک فنی متمرکز برای تیم‌هایی که نسل بعدی ابزارهای کشاورزی و محیط‌زیستی را می‌سازند.",
+  s1:"بینایی ماشین و تحلیل تصویر",s1p:"ارزیابی و نمونه‌سازی جریان‌های کاری مبتنی بر تصویر برای هوشمندی محصول، علف هرز و مزرعه.",s1a:["ارزیابی تصاویر هوایی","بازبینی داده و برچسب‌گذاری","ارزیابی مدل و توسعه نمونه اولیه"],
+  s2:"سامانه‌های داده کشاورزی",s2p:"داده‌های پراکنده مزرعه، خاک و اطلاعات مکانی را ساختاریافته، قابل اتکا و کاربردی می‌کنیم.",s2a:["کیفیت داده و امکان‌سنجی","جریان‌های داده مکانی و پردازش","داشبورد، API و ابزار تصمیم‌یار"],
+  s3:"مهندسی محصولات دیجیتال",s3p:"نیاز عملیاتی مشخص را به محصول دیجیتال یا مؤلفه فنی قابل استفاده تبدیل می‌کنیم.",s3a:["شناخت محصول و تعیین دامنه","ابزار وب و سامانه‌های بک‌اند","تحویل فنی مرحله‌بندی‌شده"],
+  projectsK:"پروژه‌ها و مسیرهای توسعه",projectsH:"سبدی متمرکز، با مرزهای شفاف.",projectsP:"پروژه‌های ما ابزارهای کاربردی و دارایی‌های پژوهشی را دربر می‌گیرند. وضعیت اعتبارسنجی هرکدام را شفاف اعلام می‌کنیم.",
+  visionP:"ابتکاری آزمایشی در حوزه بینایی ماشین برای تشخیص محصول و علف هرز در تصاویر هوایی کشاورزی. امکان همکاری در ارزیابی محدود داده و بررسی فنی وجود دارد.",
+  carbonP:"مسیر پژوهشی برای برآورد کربن آلی خاک و نقشه‌سازی دیجیتال خاک با داده‌های محیطی و مکانی. این پروژه خدمت تأییدشده MRV یا صدور اعتبار کربن نیست.",
+  jarvisP:"محاسبه‌گر رایگان مدت آبیاری قطره‌ای که هدف آب مشخص و ورودی‌های اندازه‌گیری‌شده سامانه را به تخمین شفاف زمان آبیاری تبدیل می‌کند.",
+  experimental:"نمونه آزمایشی · فاقد اعتبارسنجی میدانی",research:"پژوهش · در حال اعتبارسنجی",live:"ابزار رایگان وب",
+  view:"مشاهده پروژه",open:"بازکردن محاسبه‌گر",methodK:"روش همکاری",methodH:"از گام کوچک شروع می‌کنیم؛ شواهد را شفاف می‌کنیم.",methodP:"از مسئله عملیاتی شروع می‌کنیم، داده و محدودیت‌ها را بررسی می‌کنیم و سپس دامنه‌ای محدود با خروجی‌های قابل سنجش تعریف می‌کنیم.",
+  m1:"شناخت",m1p:"کاربر، جریان کار و تصمیمی را که باید پشتیبانی شود مشخص می‌کنیم.",m2:"ارزیابی",m2p:"کیفیت داده، فرض‌ها، ریسک‌ها و امکان‌پذیری فنی را بررسی می‌کنیم.",m3:"ساخت",m3p:"کوچک‌ترین ابزار، نمونه اولیه یا تحلیل مفید را توسعه می‌دهیم.",m4:"اعتبارسنجی",m4p:"آنچه کار می‌کند، محدودیت‌ها و گام بعدی را مستند می‌کنیم.",
+  proofK:"یادداشت پژوهشی",proofH:"محاسبه‌ای شفاف، بر پایه پژوهش میدانی منتشرشده.",proofP:"نمونه‌ای از محاسبه مدت آبیاری را با پارامترهای گزارش‌شده در یک پژوهش داوری‌شده نخل خرما بازسازی کرده‌ایم. در این مطالعه فرض‌ها و محدودیت‌ها را ثبت کرده‌ایم؛ نه اینکه صرفه‌جویی آب را به محصول نسبت دهیم.",
+  readCase:"مشاهده مطالعه موردی",resourcesK:"منابع کاربردی",resourcesH:"دانش کاربردی، در دسترس.",resourcesP:"راهنماهای قابل دریافت و ابزارهای کاربردی بخشی از اکوسیستم واریا هستند. نخستین راهنمای ما برای ارزیابی پیشنهادهای برنامه‌های کربن کشاورزی طراحی شده است.",
+  guideTitle:"راهنمای ارزیابی صلاحیت برنامه‌های کربن و پایداری",guideDesc:"کاربرگی برای بررسی تناسب برنامه، اقتصاد پروژه، هزینه‌ها و تعهدات. تمرکز اصلی آن بر برنامه‌های کشاورزی آمریکا است و راهنمای جهانی محسوب نمی‌شود.",
+  guideTag:"راهنمای دیجیتال · دسترسی اولیه",guideAction:"درخواست دریافت راهنما",freeTag:"ابزار رایگان",journalK:"از وبلاگ واریا",journalH:"یادداشت‌هایی از دنیای فناوری کشاورزی.",journalP:"پژوهش، توضیح‌های کاربردی و تجربه‌های ساخت محصولات داده‌محور کشاورزی.",
+  contactK:"پروژه‌ای برای بررسی دارید؟",contactH:"مسئله را مطرح کنید؛ گام بعدی را با هم روشن می‌کنیم.",contactP:"درباره جریان کار، داده‌های موجود و نتیجه موردنظر بنویسید. با نگاهی عملی به تناسب پروژه، دامنه و گام بعدی پاسخ می‌دهیم.",
+  email:"ایمیل",linkedin:"لینکدین",about:"درباره واریا",footer:"علم کشاورزی · داده · نرم‌افزار کاربردی",
+  solutionsTitle:"توانمندی‌های تخصصی برای جریان‌های کاری پیچیده کشاورزی.",productsTitle:"محصولات و ابتکارهای فنی",caseTitle:"مطالعات موردی و یادداشت‌های پژوهشی",resourcesTitle:"راهنماها، ابزارها و دانلودها",journalTitle:"وبلاگ واریا",
+  statusNote:"بدون وجود شواهد مرتبط، ادعای اعتبارسنجی میدانی، آمادگی تولید یا اثر قابل اندازه‌گیری نداریم.",
+  visionDetail:"Varia Vision روی تشخیص اشیا در تصاویر هوایی محصولات کشاورزی کار می‌کند. مدل و بنچمارک فعلی دارایی داخلی تحقیق و توسعه است. پیش از هر توسعه بزرگ‌تر، می‌توانیم تصاویر، کیفیت برچسب‌گذاری، امکان‌پذیری مسئله و طراحی ارزیابی را در قالب پروژه‌ای محدود بررسی کنیم.",
+  carbonDetail:"Varia Carbon برآورد کربن آلی خاک و نقشه‌سازی دیجیتال خاک را بررسی می‌کند. عملکرد مدل، منشأ داده، مجوز استفاده و قابلیت انتقال جغرافیایی آن پیش از کاربرد تجاری و پشتیبان تصمیم به اعتبارسنجی بیشتری نیاز دارد.",
+  jarvisDetail:"VariaJarvis محاسبه‌گری متمرکز برای تبدیل هدف آب خالص به مدت کارکرد زون آبیاری قطره‌ای است؛ با استفاده از تعداد قطره‌چکان، دبی اندازه‌گیری‌شده، راندمان کاربرد و تعداد گیاه. این ابزار مشاور خودکار آبیاری نیست.",
+  scope:"وضعیت فعلی",statusVision:"نمونه آزمایشی · فاقد اعتبارسنجی میدانی",statusCarbon:"مسیر پژوهشی · نیازمند امکان‌سنجی",statusJarvis:"محاسبه‌گر رایگان وب",
+  offer:"همکاری با واریا",offerP:"برای تیم‌های فناوری کشاورزی، خدمات پهپادی، GIS و سنجش‌ازدور، متخصصان خاک و محیط‌زیست و گروه‌های پژوهشی.",
+  assessment:"ارزیابی هوشمندی تصاویر پهپادی",assessmentP:"بازبینی محدود نمونه تصاویر، تناسب داده، کیفیت برچسب‌ها، امکان‌پذیری کاربرد و پیشنهاد گام‌های بعدی.",
+  evaluation:"ارزیابی مدل بینایی ماشین",evaluationP:"بازبینی ساختاریافته مجموعه‌داده یا مدل موجود، شامل طراحی ارزیابی، تحلیل خطا و گزارش فنی مختصر.",
+  dataSprint:"ارزیابی داده و امکان‌سنجی کشاورزی",dataSprintP:"بررسی عملی داده‌های مزرعه، خاک یا اطلاعات مکانی برای شناسایی مسائل کیفیت، محدودیت‌ها و مسیرهای فنی ممکن.",
+  indicative:"دامنه و قیمت نهایی پس از بررسی داده توافق می‌شود. عملکرد میدانی یا نتیجه تولیدی از پیش تضمین نمی‌شود.",
+  case1:"بازسازی زمان آبیاری قطره‌ای بر پایه پژوهش منتشرشده",case1p:"محاسبه‌ای بازتولیدپذیر با استفاده از پارامترهای منتشرشده یک پژوهش میدانی نخل خرما؛ همراه با فرض‌ها و محدودیت‌های شواهد.",
+  case2:"Varia Vision: بنچمارک داخلی تشخیص علف هرز و محصول",case2p:"یادداشت فنی درباره مدل آزمایشی و محدوده ارزیابی فعلی آن. این مورد پروژه مشتری یا آزمون مستقل میدانی نیست.",
+  case1tag:"بازسازی بر پایه داده منتشرشده",case2tag:"یادداشت داخلی تحقیق و توسعه",
+  caseLimit:"این کار روش محاسبه‌ای شفاف را نشان می‌دهد؛ اما اثبات‌کننده صرفه‌جویی آب، افزایش عملکرد محصول یا دقت توصیه زراعی نیست.",
+  caseVisionLimit:"بنچمارک گزارش‌شده صرفاً اعتبارسنجی داخلی است و نباید به‌عنوان عملکرد مورد انتظار در مزرعه یا آمادگی تولید تفسیر شود.",
+  guidePrice:"دسترسی اولیه · قیمت آزمایشی ۱۹ تا ۲۷ دلار",guideFoot:"پرداخت و تحویل خودکار فایل هنوز فعال نیست. برای دریافت، ایمیل بزنید؛ شرایط پرداخت و تحویل مستقیم هماهنگ می‌شود.",
+  blog1:"چطور پیش از آموزش مدل، ارزیابی تصاویر پهپادی را درست تعریف کنیم؟",blog1p:"چک‌لیستی کاربردی برای تشخیص تناسب تصاویر هوایی با مسئله تشخیص محصول یا علف هرز.",
+  blog2:"برآورد کربن خاک چه چیزی را نشان می‌دهد و چه چیزی را نه؟",blog2p:"تفاوت میان تخمین مدل، اندازه‌گیری، راستی‌آزمایی و ادعاهای اعتبار کربن.",
+  blog3:"از داده مزرعه تا ابزار دیجیتال کاربردی",blog3p:"چرا شناخت جریان کار، کیفیت داده و معیار پذیرش از افزودن یک داشبورد دیگر مهم‌تر است.",
+  read:"مطالعه مطلب",coming:"پیش‌نویس در حال آماده‌سازی",
+  registerTitle:"دریافت خبرهای واریا",registerP:"برای دریافت راهنماها، ابزارها و یادداشت‌های پژوهشی جدید به فهرست ایمیل ما بپیوندید. این فرم درخواست دریافت خبر است، نه ساخت حساب کاربری.",
+  name:"نام",workEmail:"ایمیل کاری",role:"سمت شما (اختیاری)",subscribe:"درخواست عضویت در خبرنامه",privacy:"با ارسال فرم موافقت می‌کنید واریا استودیو از ایمیل شما برای ارسال خبرهای مرتبط استفاده کند. هر زمان بخواهید می‌توانید انصراف دهید.",
+  registerNote:"حساب کاربری کامل، سوابق خرید و دانلودهای محدودشده هنوز فعال نیستند. تا زمان آماده‌شدن زیرساخت امن حساب کاربری، از شما رمز عبور نمی‌خواهیم.",
+  contactTitle:"درباره پروژه‌تان بنویسید",message:"توضیح کوتاه درباره پروژه",send:"آماده‌سازی ایمیل",contactHint:"برنامه ایمیل شما با متن آماده باز می‌شود. اطلاعات فرم در این وب‌سایت ذخیره نمی‌شود.",
+  notFound:"این صفحه پیدا نشد.",back:"بازگشت به خانه",access:"درخواست دسترسی",downloadUnavailable:"دانلود خودکار در حال آماده‌سازی است",
+  articleDisclaimer:"این مطلب صرفاً اطلاع‌رسانی است و جایگزین مشاوره فنی یا زراعی متناسب با پروژه نیست."
+ }
 };
 
-function Brand() {
-  return <a className="brand" href="#top" aria-label="Varia Studio">
-    <span className="brand-symbol">V<span>.</span></span>
-    <span className="brand-word">VARIA <i>STUDIO</i></span>
-  </a>;
-}
-
-function Navbar({ t, lang, setLang }) {
-  const [open, setOpen] = useState(false);
-  return <header className="site-header">
-    <nav className="nav-shell" aria-label="Main navigation">
-      <Brand />
-      <div className="nav-links">{t.nav.map(([label, href]) => <a href={href} key={href}>{label}</a>)}</div>
-      <div className="nav-actions">
-        <button className="lang-toggle" onClick={() => setLang(lang === "en" ? "fa" : "en")} aria-label="Switch language">{lang === "en" ? "FA" : "EN"} <Globe2 size={14}/></button>
-        <a className="nav-cta" href="#contact">{t.contact}<ArrowUpRight size={14}/></a>
-      </div>
-      <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? t.close : t.menu} aria-expanded={open}>{open ? <X/> : <Menu/>}</button>
-    </nav>
-    {open && <div className="mobile-nav">
-      {t.nav.map(([label, href]) => <a href={href} key={href} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={13}/></a>)}
-      <button className="lang-toggle" onClick={() => {setLang(lang === "en" ? "fa" : "en");setOpen(false)}}>{lang === "en" ? "فارسی" : "English"} <Globe2 size={14}/></button>
-    </div>}
-  </header>;
-}
-
-function Hero({ t }) {
-  return <section className="hero section-wrap" id="top">
-    <div className="hero-copy reveal">
-      <div className="eyebrow"><span className="live-dot"/>{t.eyebrow}</div>
-      <h1>{t.heroA}<br/><em>{t.heroB}</em></h1>
-      <p className="hero-lead">{t.heroLead}</p>
-      <div className="hero-actions">
-        <a className="button button-primary" href="#product">{t.explore}<ArrowUpRight size={16}/></a>
-        <a className="button button-quiet" href="#approach">{t.ourApproach}<ArrowDown size={15}/></a>
-      </div>
-      <div className="hero-location"><span>{t.location}</span><span className="location-line"/></div>
-    </div>
-    <div className="hero-art reveal" aria-hidden="true">
-      <div className="art-caption"><span>VARIA / AGRICULTURAL SYSTEMS</span><span>01 — 04</span></div>
-      <div className="art-grid"/>
-      <div className="field-orbit orbit-a"/><div className="field-orbit orbit-b"/><div className="field-orbit orbit-c"/>
-      <div className="field-core"><span>V</span><small>SCIENCE → PRACTICE</small></div>
-      <div className="field-node node-a"><Sprout/><span>AGRONOMY</span></div>
-      <div className="field-node node-b"><Waves/><span>WATER</span></div>
-      <div className="field-node node-c"><FlaskConical/><span>RESEARCH</span></div>
-      <div className="field-node node-d"><Droplets/><span>IRRIGATION</span></div>
-      <div className="art-foot"><span>FROM RESEARCH</span><i/><span>TO REAL WORKFLOWS</span></div>
-    </div>
-    <div className="hero-bottom"><span>{t.signal}</span><span>{t.scroll} ↓</span></div>
-  </section>;
-}
-
-function StudioIntro({ t }) {
-  return <section className="studio-intro section-wrap section-block" id="studio">
-    <div className="intro-index reveal"><span>V / 01</span><div className="intro-mark">V<span>.</span></div><small>INDEPENDENT · AGRICULTURE</small></div>
-    <div className="intro-copy reveal">
-      <div className="section-kicker">{t.introKicker}</div>
-      <h2>{t.introTitleA}<br/><em>{t.introTitleB}</em></h2>
-      <p>{t.introText}</p>
-      <div className="principles">
-        {[t.principle1,t.principle2,t.principle3].map((p,i)=><div key={p}><span>0{i+1}</span><b>{p}</b><Check size={15}/></div>)}
-      </div>
-    </div>
-  </section>;
-}
-
-function Solutions({ t }) {
-  return <section className="solutions-section section-block" id="solutions"><div className="section-wrap">
-    <div className="solutions-heading reveal"><div><div className="section-kicker">{t.solutionsKicker}</div><h2>{t.solutionsTitleA}<br/><em>{t.solutionsTitleB}</em></h2></div><p>{t.solutionsIntro}</p></div>
-    <div className="solutions-grid">{t.solutions.map(([n,title,desc,items])=><article className="solution-card reveal" key={n}><span className="solution-no">{n}</span><h3>{title}</h3><p>{desc}</p><ul>{items.map(item=><li key={item}><Check size={13}/>{item}</li>)}</ul></article>)}</div>
-  </div></section>;
-}
-
-function Product({ t }) {
-  return <section className="product-section" id="product"><div className="section-wrap product-layout">
-    <div className="product-copy reveal">
-      <div className="section-kicker">{t.productKicker}</div>
-      <div className="product-label"><span className="live-dot"/>{t.productLabel}</div>
-      <h2>{t.productTitle}<span className="product-version">V1</span></h2>
-      <h3>{t.productSubtitle}</h3>
-      <p>{t.productText}</p>
-      <p className="product-boundary"><Check size={15}/>{t.productNote}</p>
-      <div className="product-actions">
-        <a className="button button-primary" href={JARVIS_URL} target="_blank" rel="noreferrer">{t.openTool}<ExternalLink size={15}/></a>
-        <a className="button button-quiet" href="#case-study">{t.seeEvidence}<ArrowDown size={15}/></a>
-      </div>
-    </div>
-    <div className="product-panel reveal">
-      <div className="panel-top"><span>VARIAJARVIS / RUNTIME LOGIC</span><span>V1.0</span></div>
-      <div className="water-visual"><div className="water-ring ring-1"/><div className="water-ring ring-2"/><div className="water-ring ring-3"/><div className="water-drop"><Droplets size={32}/><b>mm → L</b></div></div>
-      <div className="panel-columns">
-        <div><small>INPUTS</small>{t.productInputs.map((x,i)=><p key={x}><span>0{i+1}</span>{x}</p>)}</div>
-        <div><small>OUTPUTS</small>{t.productOutputs.map((x,i)=><p key={x}><Check size={12}/>{x}</p>)}</div>
-      </div>
-      <div className="panel-bottom"><span>CALCULATE · REVIEW · APPLY</span><span>01 / 01</span></div>
-    </div>
-  </div></section>;
-}
-
-const runtimeRows = [
-  { key: "note50", target: "114.31", minutes: 39, width: 49 },
-  { key: "note75", target: "171.47", minutes: 58, width: 75 },
-  { key: "note100", target: "228.62", minutes: 77, width: 100 }
+const products = [
+ {id:"varia-vision",name:"Varia Vision",sub:"Agricultural computer vision",icon:ScanSearch,status:"experimental",detail:"visionDetail",statusKey:"statusVision",tags:["Aerial imagery","Crop & weed detection","Model evaluation"]},
+ {id:"varia-carbon",name:"Varia Carbon",sub:"Soil & carbon intelligence",icon:Leaf,status:"research",detail:"carbonDetail",statusKey:"statusCarbon",tags:["Soil organic carbon","Digital soil mapping","Data feasibility"]},
+ {id:"varia-jarvis",name:"VariaJarvis",sub:"Drip irrigation calculator",icon:Sprout,status:"live",detail:"jarvisDetail",statusKey:"statusJarvis",tags:["Irrigation runtime","Water volume","Free web tool"]}
+];
+const articles = [
+ {slug:"drone-imagery-assessment",title:"blog1",desc:"blog1p",category:"COMPUTER VISION",date:"FIELD NOTE / 01",body:["A useful image-based project starts before model training. The first question is not which architecture to use; it is whether the imagery contains enough information to answer the operational question.","Check the sensor, altitude, ground sampling distance, overlap, lighting, crop stage and capture conditions. Then inspect a representative sample rather than relying on a few attractive images.","Review annotation rules and class definitions. Ambiguous boundaries, inconsistent labels and missing hard examples can dominate model errors.","Define a baseline and acceptance criteria before training: what counts as a useful detection, which errors are costly, and how the output will fit the customer's workflow.","A short feasibility assessment can prevent a larger investment in data that cannot support the intended decision."]},
+ {slug:"soil-carbon-estimates",title:"blog2",desc:"blog2p",category:"SOIL & CARBON",date:"FIELD NOTE / 02",body:["A model estimate is not a laboratory measurement. It is an inference produced from a dataset, a set of predictors and a modelling procedure.","A credible estimate needs provenance: where the training observations came from, how samples were collected, how the target variable was measured, and what geographic and temporal coverage is represented.","Validation must reflect the intended use. Random splits can overstate performance when nearby samples or related sites appear in both training and test data. Spatial or external validation may be more informative.","Certification, verification and carbon-credit issuance involve additional rules and independent processes. A soil-carbon model alone does not establish any of them.","Use estimates as decision-support only when uncertainty, limitations and the intended decision are explicit."]},
+ {slug:"field-data-to-tools",title:"blog3",desc:"blog3p",category:"DIGITAL AGRICULTURE",date:"FIELD NOTE / 03",body:["Agricultural software often fails because it starts with a feature list instead of the work people already do.","Map the current workflow: who collects the data, where it is stored, what gets checked manually, which decisions depend on it, and where errors or delays appear.","Data quality is part of product design. Units, coordinate systems, missing values, timestamps and field identifiers can determine whether a tool is useful or misleading.","Agree on acceptance criteria early. A prototype should answer a specific question, fit a real workflow and make its assumptions visible.","The best first build is usually smaller than the first product idea."] }
 ];
 
-function CaseStudy({ t, lang }) {
-  const published = [{label:"50% ETc",value:"27.28",width:49},{label:"75% ETc",value:"44.14",width:79},{label:"100% ETc",value:"55.55",width:100}];
-  return <section className="case-section" id="case-study"><div className="section-wrap">
-    <div className="case-heading reveal"><div><div className="section-kicker">{t.caseKicker}</div><h2>{t.caseTitleA}<br/><em>{t.caseTitleB}</em></h2></div><p>{t.caseIntro}</p></div>
-    <div className="study-banner reveal"><div className="study-badge"><FlaskConical size={15}/>{t.studyTag}</div><div className="study-meta"><div><small>LOCATION</small><b>{t.studyPlace}</b></div><div><small>CROP</small><b>{t.studyCrop}</b></div><div><small>PERIOD</small><b>{t.studyPeriod}</b></div></div></div>
-    <div className="case-grid">
-      <article className="case-card source-card reveal"><div className="case-card-heading"><span>01</span><h3>{t.sourceTitle}</h3></div><div className="source-rows">{t.sourceRows.map(([a,b])=><div key={a}><span>{a}</span><b>{b}</b></div>)}</div></article>
-      <article className="case-card calc-card reveal"><div className="case-card-heading"><span>02</span><h3>{t.calcTitle}</h3></div><div className="formula">ETc = Kc × ETo <i>→</i> 8.9585 mm/day</div><div className="calc-big"><b>228.62</b><span>L / PALM / DAY</span></div><p>{t.calcText}</p><div className="runtime-table">
-        <div className="runtime-header"><span>{t.treatment}</span><span>{t.netTarget}</span><span>{t.runtime}</span></div>
-        {runtimeRows.map((r)=><div className="runtime-row" key={r.key}><b>{t[r.key]}</b><span>{r.target} L</span><strong>{r.minutes} min</strong></div>)}
-      </div></article>
-    </div>
-    <article className="published-card reveal"><div className="published-copy"><div className="section-kicker">PUBLISHED EXPERIMENTAL RESULTS</div><h3>{t.publishedTitle}</h3><p>{t.publishedText}</p></div><div className="published-chart"><div className="chart-label">{t.waterApplied} <span>m³ / palm</span></div>{published.map((x)=><div className="bar-row" key={x.label}><span>{x.label}</span><div className="bar-track"><i style={{width:x.width+"%"}}/></div><b>{x.value}</b></div>)}</div></article>
-    <div className="limitations reveal"><div className="limitations-head"><span>!</span><h3>{t.limitationsTitle}</h3></div><ul>{t.limitations.map(x=><li key={x}><span>—</span>{x}</li>)}</ul><p className="case-conclusion">{t.caseConclusion}</p></div>
-    <div className="case-source"><span>MOHAMMED ET AL. · AGRONOMY · 2021 · 11(11), 2256</span><a href="https://doi.org/10.3390/agronomy11112256" target="_blank" rel="noreferrer">{t.sourceLink}<ArrowUpRight size={14}/></a></div>
-  </div></section>;
-}
+function A({to,children,className="",...props}){return <a href={to} className={className} {...props}>{children}</a>}
+function Brand(){return <A to="/" className="brand"><span className="brand-mark">V<span>.</span></span><span>VARIA <i>STUDIO</i></span></A>}
+function Header({lang,setLang,t}){const [open,setOpen]=useState(false);return <header className="header"><div className="nav-wrap"><Brand/><nav className={open?"nav-links open":"nav-links"}>{t.nav.map(([label,path])=><A key={path} to={path} onClick={()=>setOpen(false)}>{label}</A>)}</nav><div className="nav-tools"><button className="lang" onClick={()=>setLang(lang==="en"?"fa":"en")} aria-label="Change language"><Globe2 size={15}/>{lang==="en"?"FA":"EN"}</button><A to="/contact" className="button button-small">{t.cta}<ArrowUpRight size={14}/></A><button className="menu-btn" onClick={()=>setOpen(!open)} aria-label="Toggle menu">{open?<X/>:<Menu/>}</button></div></div></header>}
+function Footer({t}){return <footer className="footer"><div className="container footer-top"><div><Brand/><p>{t.footer}</p></div><div className="footer-links"><A to="/solutions">{t.nav[1][0]}</A><A to="/products">{t.nav[2][0]}</A><A to="/resources">{t.nav[4][0]}</A><A to="/journal">{t.nav[5][0]}</A></div><div className="footer-social"><a href={"mailto:"+EMAIL}><Mail size={16}/>{EMAIL}</a><a href={LINKEDIN} target="_blank" rel="noreferrer"><Linkedin size={16}/>{t.linkedin}</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Varia Studio</span><span>Independent · Evidence-led · Founder-led</span><A to="/contact">{t.cta}<ArrowUpRight size={13}/></A></div></footer>}
+function Eyebrow({children}){return <div className="eyebrow"><span/>{children}</div>}
+function SectionHead({kicker,title,desc}){return <div className="section-head"><Eyebrow>{kicker}</Eyebrow><h2>{title}</h2>{desc&&<p>{desc}</p>}</div>}
+function ProductCard({p,t,lang}){const Icon=p.icon;return <article className="product-card"><div className="product-card-top"><span className="product-icon"><Icon size={20}/></span><span className={"status status-"+p.status}>{t[p.status]}</span></div><h3>{p.name}</h3><div className="product-sub">{p.sub}</div><p>{t[p.id==="varia-vision"?"visionP":p.id==="varia-carbon"?"carbonP":"jarvisP"]}</p><div className="tag-row">{p.tags.map(x=><span key={x}>{x}</span>)}</div><A to={"/products/"+p.id} className="text-link">{t.view}<ArrowUpRight size={15}/></A></article>}
+function Home({t,lang}){return <><main><section className="hero"><div className="hero-grid"/><div className="container hero-inner"><div className="hero-copy"><Eyebrow>{t.eyebrow}</Eyebrow><h1>{t.hero1}<br/><em>{t.hero2}</em></h1><p>{t.lead}</p><div className="hero-actions"><A to="/solutions" className="button">{t.primary}<ArrowRight size={16}/></A><A to="/contact" className="button button-ghost">{t.secondary}<ArrowUpRight size={15}/></A></div><div className="hero-meta"><span className="pulse"/>{t.from}</div></div><div className="hero-visual"><div className="visual-orbit orbit-1"/><div className="visual-orbit orbit-2"/><div className="visual-orbit orbit-3"/><div className="visual-core"><Sprout size={38}/><b>VARIA</b><small>FIELD DATA / INSIGHT</small></div><div className="visual-node node-1"><ScanSearch/><span>IMAGERY</span></div><div className="visual-node node-2"><Database/><span>FIELD DATA</span></div><div className="visual-node node-3"><Leaf/><span>SOIL</span></div><div className="visual-node node-4"><Layers3/><span>SOFTWARE</span></div><div className="visual-caption">FIG. 01 — FROM DATA TO DECISION</div></div></div><div className="container hero-bottom"><span>{t.trust}</span><span>AGTECH / DATA / AI / SOFTWARE</span></div></section>
+<section className="section container" id="services"><SectionHead kicker={t.servicesK} title={t.servicesH} desc={t.servicesP}/><div className="service-grid">{[["01",Microscope,t.s1,t.s1p,t.s1a],["02",Database,t.s2,t.s2p,t.s2a],["03",Layers3,t.s3,t.s3p,t.s3a]].map(([n,Icon,h,p,items])=><article className="service-card" key={n}><div className="service-top"><span>{n}</span><Icon size={21}/></div><h3>{h}</h3><p>{p}</p><ul>{items.map(i=><li key={i}><Check size={14}/>{i}</li>)}</ul></article>)}</div></section>
+<section className="section section-muted"><div className="container"><SectionHead kicker={t.projectsK} title={t.projectsH} desc={t.projectsP}/><div className="product-grid">{products.map(p=><ProductCard key={p.id} p={p} t={t} lang={lang}/>)}</div><div className="center-link"><A to="/products" className="button button-ghost">{t.productsTitle}<ArrowUpRight size={15}/></A></div></div></section>
+<section className="section container"><div className="process-panel"><div className="process-intro"><Eyebrow>{t.methodK}</Eyebrow><h2>{t.methodH}</h2><p>{t.methodP}</p><A to="/solutions" className="text-link">{t.offer}<ArrowUpRight size={15}/></A></div><div className="process-steps">{[["01",t.m1,t.m1p],["02",t.m2,t.m2p],["03",t.m3,t.m3p],["04",t.m4,t.m4p]].map(([n,h,p])=><div className="process-step" key={n}><span>{n}</span><div><h3>{h}</h3><p>{p}</p></div></div>)}</div></div></section>
+<section className="section section-dark"><div className="container case-teaser"><div><Eyebrow>{t.proofK}</Eyebrow><h2>{t.proofH}</h2><p>{t.proofP}</p><A to="/case-studies" className="button">{t.readCase}<ArrowUpRight size={15}/></A></div><div className="case-graphic"><div className="case-graphic-top"><span>FIELD RECONSTRUCTION</span><span>01 / 01</span></div><div className="case-graphic-lines"><i/><i/><i/><i/><i/><i/></div><div className="case-graphic-bottom"><b>ETc = Kc × ETo</b><span>INPUT → CALCULATION → RUNTIME</span></div></div></div></section>
+<section className="section container resource-teaser"><div className="resource-copy"><Eyebrow>{t.resourcesK}</Eyebrow><h2>{t.resourcesH}</h2><p>{t.resourcesP}</p><A to="/resources" className="text-link">{t.resourcesTitle}<ArrowUpRight size={15}/></A></div><article className="guide-card"><div className="guide-icon"><FileText size={23}/></div><div><span className="status status-research">{t.guideTag}</span><h3>{t.guideTitle}</h3><p>{t.guideDesc}</p><A to="/resources/carbon-program-eligibility-guide" className="text-link">{t.guideAction}<ArrowRight size={15}/></A></div></article></section>
+<section className="section section-muted"><div className="container journal-teaser"><SectionHead kicker={t.journalK} title={t.journalH} desc={t.journalP}/><div className="article-grid">{articles.map(a=><ArticleCard key={a.slug} a={a} t={t}/>)}</div><div className="center-link"><A to="/journal" className="text-link">{t.nav[5][0]}<ArrowUpRight size={15}/></A></div></div></section>
+<ContactBand t={t}/></main></>}
+function ArticleCard({a,t}){return <article className="article-card"><div className="article-meta"><span>{a.category}</span><span>{a.date}</span></div><h3>{t[a.title]}</h3><p>{t[a.desc]}</p><A to={"/journal/"+a.slug} className="text-link">{t.read}<ArrowUpRight size={14}/></A></article>}
+function ContactBand({t}){return <section className="contact-band"><div className="container contact-band-inner"><div><Eyebrow>{t.contactK}</Eyebrow><h2>{t.contactH}</h2><p>{t.contactP}</p></div><A to="/contact" className="button button-light">{t.secondary}<ArrowUpRight size={15}/></A></div></section>}
+function PageIntro({t,kicker,title,desc}){return <section className="page-intro"><div className="container"><Eyebrow>{kicker}</Eyebrow><h1>{title}</h1>{desc&&<p>{desc}</p>}</div></section>}
+function Solutions({t}){return <main><PageIntro t={t} kicker={t.servicesK} title={t.solutionsTitle} desc={t.servicesP}/><section className="section container"><div className="service-grid">{[["01",Microscope,t.s1,t.s1p,t.s1a],["02",Database,t.s2,t.s2p,t.s2a],["03",Layers3,t.s3,t.s3p,t.s3a]].map(([n,Icon,h,p,items])=><article className="service-card" key={n}><div className="service-top"><span>{n}</span><Icon size={21}/></div><h3>{h}</h3><p>{p}</p><ul>{items.map(i=><li key={i}><Check size={14}/>{i}</li>)}</ul></article>)}</div><div className="offer-section"><Eyebrow>{t.offer}</Eyebrow><h2>{t.offerP}</h2><div className="offer-grid">{[["01",t.assessment,t.assessmentP],["02",t.evaluation,t.evaluationP],["03",t.dataSprint,t.dataSprintP]].map(([n,h,p])=><article className="offer-card" key={n}><span>{n}</span><h3>{h}</h3><p>{p}</p></article>)}</div><p className="note-box">{t.indicative}</p></div></section><ContactBand t={t}/></main>}
+function Products({t}){return <main><PageIntro t={t} kicker={t.projectsK} title={t.productsTitle} desc={t.projectsP}/><section className="section container"><div className="product-grid">{products.map(p=><ProductCard key={p.id} p={p} t={t}/>)}</div><p className="note-box">{t.statusNote}</p></section><ContactBand t={t}/></main>}
+function ProductDetail({id,t}){const p=products.find(x=>x.id===id);if(!p)return <NotFound t={t}/>;const Icon=p.icon;const text=t[p.detail];return <main><PageIntro t={t} kicker={p.sub} title={p.name} desc={text}/><section className="section container detail-layout"><div className="detail-main"><div className="detail-icon"><Icon size={30}/></div><span className={"status status-"+p.status}>{t[p.statusKey]}</span><h2>{t.scope}</h2><p>{text}</p><div className="tag-row">{p.tags.map(x=><span key={x}>{x}</span>)}</div>{id==="varia-jarvis"?<A to={JARVIS} className="button" target="_blank">{t.open}<ExternalLink size={15}/></A>:<A to="/contact" className="button">{t.offer}<ArrowUpRight size={15}/></A>}</div><aside className="detail-aside"><Eyebrow>VARIA STUDIO / {p.name.toUpperCase()}</Eyebrow><h3>{t.statusNote}</h3><A to="/case-studies" className="text-link">{t.caseTitle}<ArrowUpRight size={15}/></A></aside></section><ContactBand t={t}/></main>}
+function CaseStudies({t}){return <main><PageIntro t={t} kicker={t.caseTitle} title={t.caseTitle} desc={t.statusNote}/><section className="section container"><div className="case-list"><article className="case-full"><span className="case-number">01</span><div><span className="status status-live">{t.case1tag}</span><h2>{t.case1}</h2><p>{t.case1p}</p><p className="case-caution">{t.caseLimit}</p><div className="case-facts"><span>Hofuf, Saudi Arabia</span><span>Khalas date palm</span><span>2020–2021</span></div></div></article><article className="case-full"><span className="case-number">02</span><div><span className="status status-research">{t.case2tag}</span><h2>{t.case2}</h2><p>{t.case2p}</p><p className="case-caution">{t.caseVisionLimit}</p><A to="/products/varia-vision" className="text-link">{t.view}<ArrowUpRight size={15}/></A></div></article></div></section></main>}
+function Resources({t}){return <main><PageIntro t={t} kicker={t.resourcesK} title={t.resourcesTitle} desc={t.resourcesP}/><section className="section container"><div className="resource-list"><article className="resource-item"><div className="resource-file"><FileText size={27}/><span>PDF / WORKBOOK</span></div><div className="resource-info"><span className="status status-research">{t.guideTag}</span><h2>{t.guideTitle}</h2><p>{t.guideDesc}</p><b>{t.guidePrice}</b><small>{t.guideFoot}</small><A to="/resources/carbon-program-eligibility-guide" className="button">{t.access}<ArrowRight size={15}/></A></div></article><article className="resource-item resource-free"><div className="resource-file"><Sprout size={27}/><span>WEB TOOL</span></div><div className="resource-info"><span className="status status-live">{t.freeTag}</span><h2>VariaJarvis</h2><p>{t.jarvisDetail}</p><A to={JARVIS} target="_blank" className="text-link">{t.open}<ExternalLink size={14}/></A></div></article></div></section></main>}
+function GuideDetail({t}){return <main><PageIntro t={t} kicker={t.guideTag} title={t.guideTitle} desc={t.guideDesc}/><section className="section container guide-detail"><div><div className="guide-icon large"><FileText size={34}/></div><h2>{t.guidePrice}</h2><p>{t.guideDesc}</p><ul><li>Program fit and eligibility questions</li><li>Economics, costs and participation obligations</li><li>Practical worksheet and review checklist</li></ul><p className="note-box">{t.guideFoot}</p><a className="button" href={"mailto:"+EMAIL+"?subject="+encodeURIComponent("Carbon Program Guide — Access Request")+"&body="+encodeURIComponent("Hello Varia Studio,\\n\\nI would like to request access to the Carbon & Sustainability Program Eligibility Guide.\\n\\nName / Organization:\\nCountry:\\n")}>{t.guideAction}<Mail size={15}/></a></div><aside className="detail-aside"><Eyebrow>BEFORE YOU DECIDE</Eyebrow><h3>Check the program, the economics and the obligations — not just the headline payment.</h3><span className="status status-research">US PROGRAM FOCUS</span></aside></section></main>}
+function Journal({t}){return <main><PageIntro t={t} kicker={t.journalK} title={t.journalTitle} desc={t.journalP}/><section className="section container"><div className="article-grid article-grid-large">{articles.map(a=><ArticleCard key={a.slug} a={a} t={t}/>)}</div></section></main>}
+function Article({slug,t}){const a=articles.find(x=>x.slug===slug);if(!a)return <NotFound t={t}/>;return <main><PageIntro t={t} kicker={a.category} title={t[a.title]} desc={t[a.desc]}/><article className="article-body container"><div className="article-meta"><span>{a.category}</span><span>{a.date}</span></div>{a.body.map((p,i)=><p key={i}>{p}</p>)}<p className="note-box">{t.articleDisclaimer}</p><A to="/journal" className="text-link">{t.journalTitle}<ArrowRight size={15}/></A></article></main>}
+function Contact({t}){const [form,setForm]=useState({name:"",email:"",message:""});const submit=e=>{e.preventDefault();const subject="Varia Studio project enquiry";const body="Name: "+form.name+"\\nEmail: "+form.email+"\\n\\nProject: "+form.message;location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)};return <main><PageIntro t={t} kicker={t.contactK} title={t.contactTitle} desc={t.contactP}/><section className="section container contact-page"><form onSubmit={submit}><label>{t.name}<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label><label>{t.workEmail}<input type="email" required value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label><label>{t.message}<textarea required rows="6" value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></label><button className="button" type="submit">{t.send}<ArrowUpRight size={15}/></button><small>{t.contactHint}</small></form><aside className="contact-aside"><a href={"mailto:"+EMAIL}><Mail/>{EMAIL}</a><a href={LINKEDIN} target="_blank" rel="noreferrer"><Linkedin/>{t.linkedin}</a><p>{t.from}</p></aside></section></main>}
+function Register({t}){const [form,setForm]=useState({name:"",email:"",role:""});const submit=e=>{e.preventDefault();const body="Name: "+form.name+"\\nEmail: "+form.email+"\\nRole: "+form.role+"\\n\\nPlease add me to Varia Studio updates.";location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Varia Studio updates request")+"&body="+encodeURIComponent(body)};return <main><PageIntro t={t} kicker="VARIA NOTES" title={t.registerTitle} desc={t.registerP}/><section className="section container register-layout"><form onSubmit={submit}><label>{t.name}<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label><label>{t.workEmail}<input type="email" required value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label><label>{t.role}<input value={form.role} onChange={e=>setForm({...form,role:e.target.value})}/></label><button className="button" type="submit">{t.subscribe}<ArrowRight size={15}/></button><small>{t.privacy}</small></form><aside className="detail-aside"><Eyebrow>ACCOUNT STATUS</Eyebrow><h3>{t.registerNote}</h3></aside></section></main>}
+function NotFound({t}){return <main><section className="page-intro"><div className="container"><h1>{t.notFound}</h1><A to="/" className="button">{t.back}</A></div></section></main>}
 
-function Portfolio({ t }) {
-  return <section className="portfolio-section section-block" id="portfolio"><div className="section-wrap">
-    <div className="portfolio-heading reveal"><div><div className="section-kicker">{t.portfolioKicker}</div><h2>{t.portfolioTitleA}<br/><em>{t.portfolioTitleB}</em></h2></div><p>{t.portfolioIntro}</p></div>
-    <div className="portfolio-grid">
-      <article className="portfolio-card portfolio-vision reveal"><div className="portfolio-index">V / 02</div><div className="portfolio-content"><div className="section-kicker">CROP INTELLIGENCE</div><h3>{t.visionTitle}</h3><h4>{t.visionSubtitle}</h4><p>{t.visionText}</p><span className="portfolio-status">{t.visionStatus}</span></div></article>
-      <article className="portfolio-card portfolio-carbon reveal"><div className="portfolio-index">V / 03</div><div className="portfolio-content"><div className="section-kicker">SOIL INTELLIGENCE</div><h3>{t.carbonTitle}</h3><h4>{t.carbonSubtitle}</h4><p>{t.carbonText}</p><span className="portfolio-status">{t.carbonStatus}</span></div></article>
-    </div>
-  </div></section>;
-}
-
-function BusinessModel({ t }) {
-  return <section className="business-section section-block" id="business-model"><div className="section-wrap">
-    <div className="business-heading reveal"><div><div className="section-kicker">{t.modelKicker}</div><h2>{t.modelTitleA}<br/><em>{t.modelTitleB}</em></h2></div><p>{t.modelIntro}</p></div>
-    <div className="business-grid">
-      <article className="business-card reveal"><span className="business-no">{t.saasTitle}</span><h3>VariaJarvis & future tools</h3><p>{t.saasText}</p><span className="business-tag">CURRENT FREE TOOL · FUTURE SUBSCRIPTIONS</span></article>
-      <article className="business-card reveal"><span className="business-no">{t.b2bTitle}</span><h3>Specialized B2B work</h3><p>{t.b2bText}</p><div className="engagement-list">{t.engagementTypes.map(([name,desc])=><div key={name}><b>{name}</b><span>{desc}</span></div>)}</div></article>
-    </div>
-    <p className="business-note">{t.modelNote}</p>
-  </div></section>;
-}
-
-function Approach({ t }) {
-  return <section className="approach-section section-block" id="approach"><div className="section-wrap">
-    <div className="approach-heading reveal"><div><div className="section-kicker">{t.approachKicker}</div><h2>{t.approachTitleA}<br/><em>{t.approachTitleB}</em></h2></div><p>{t.approachText}</p></div>
-    <div className="steps-grid">{t.steps.map(([n,title,desc],i)=><article className="step-card reveal" key={n}><span className="step-no">{n}</span><div className="step-line"><i style={{animationDelay:(i*.2)+"s"}}/></div><h3>{title}</h3><p>{desc}</p></article>)}</div>
-  </div></section>;
-}
-
-function Contact({ t }) {
-  const subject = encodeURIComponent("Project enquiry — Varia Studio");
-  const body = encodeURIComponent("Hello Varia Studio,\n\nI'd like to discuss an agricultural technology project.\n\nThe problem / workflow:\nData available:\nDesired outcome:\nTimeline:\n");
-  return <section className="contact-section" id="contact"><div className="section-wrap contact-panel reveal">
-    <div className="contact-main"><div className="section-kicker">{t.contactKicker}</div><h2>{t.contactTitleA}<br/><em>{t.contactTitleB}</em></h2><p>{t.contactText}</p><a className="button button-primary" href={"mailto:"+EMAIL+"?subject="+subject+"&body="+body}>{t.contact}<ArrowUpRight size={16}/></a></div>
-    <div className="contact-details"><div><small>{t.emailLabel}</small><a href={"mailto:"+EMAIL}>{EMAIL}<ArrowUpRight size={14}/></a></div><div><small>{t.socialLabel}</small><a href={X_URL} target="_blank" rel="noreferrer">@thevaria_studio <ArrowUpRight size={14}/></a></div><div className="contact-stamp">V<span>.</span><small>FROM IRAN<br/>FOR THE WORLD</small></div></div>
-  </div></section>;
-}
-
-function Footer({ t }) {
-  return <footer className="footer"><div className="section-wrap footer-inner"><Brand/><span>{t.footerLine}</span><span>© {new Date().getFullYear()} VARIA STUDIO</span><a href="#top">↑</a></div><div className="section-wrap footer-disclaimer">{t.disclaimer}</div></footer>;
-}
-
-export default function App() {
-  if (window.location.pathname === "/workflow-friction-index" || window.location.pathname === "/workflow-friction-index/") return <WorkflowFriction />;
-  const [lang,setLang] = useState("en");
-  const t = copy[lang];
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-    document.title = lang === "fa" ? "واریا استودیو | استودیوی فناوری کشاورزی" : "Varia Studio | Agricultural Technology Studio";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = lang === "fa"
-      ? "واریا استودیو، استودیوی مستقل فناوری کشاورزی؛ توسعه محصولات دیجیتال علمی و راهکارهای داده‌محور برای کشاورزی."
-      : "Varia Studio is an independent agricultural technology studio building science-driven digital products and practical data solutions for agriculture.";
-  },[lang]);
-  useEffect(() => {
-    const nodes = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) { nodes.forEach(n=>n.classList.add("is-visible")); return; }
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
-    }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
-    nodes.forEach(n=>observer.observe(n));
-    return ()=>observer.disconnect();
-  },[lang]);
-  return <div className={"site-root "+(lang==="fa"?"is-fa":"is-en")}><Navbar t={t} lang={lang} setLang={setLang}/><main><Hero t={t}/><StudioIntro t={t}/><Solutions t={t}/><Product t={t}/><Portfolio t={t}/><CaseStudy t={t} lang={lang}/><BusinessModel t={t}/><Approach t={t}/><section className="founder-section section-wrap"><div className="founder-mark reveal">M<span>K</span></div><div className="founder-copy reveal"><div className="section-kicker">{t.aboutKicker}</div><h2>{t.aboutTitleA}<br/><em>{t.aboutTitleB}</em></h2><p>{t.aboutText}</p><span>MAHDIEH KAZEMI · FOUNDER</span></div></section><Contact t={t}/></main><Footer t={t}/></div>;
+export default function App(){
+ const [lang,setLang]=useState(()=>localStorage.getItem("varia_lang")||"en");
+ const [path,setPath]=useState(location.pathname.replace(/\/+$/,"")||"/");
+ const t=T[lang];
+ useEffect(()=>{const onPop=()=>setPath(location.pathname.replace(/\/+$/,"")||"/");window.addEventListener("popstate",onPop);return()=>window.removeEventListener("popstate",onPop)},[]);
+ useEffect(()=>{localStorage.setItem("varia_lang",lang);document.documentElement.lang=lang;document.documentElement.dir=lang==="fa"?"rtl":"ltr";document.title=(path==="/"?"Varia Studio | Agricultural Technology": "Varia Studio | "+path.split("/").filter(Boolean).join(" · "));window.scrollTo(0,0)},[lang,path]);
+ if(path==="/workflow-friction-index")return <WorkflowFriction/>;
+ let page;
+ if(path==="/")page=<Home t={t} lang={lang}/>;
+ else if(path==="/solutions")page=<Solutions t={t}/>;
+ else if(path==="/products")page=<Products t={t}/>;
+ else if(path.startsWith("/products/"))page=<ProductDetail id={path.split("/")[2]} t={t}/>;
+ else if(path==="/case-studies")page=<CaseStudies t={t}/>;
+ else if(path==="/resources")page=<Resources t={t}/>;
+ else if(path==="/resources/carbon-program-eligibility-guide")page=<GuideDetail t={t}/>;
+ else if(path==="/journal")page=<Journal t={t}/>;
+ else if(path.startsWith("/journal/"))page=<Article slug={path.split("/")[2]} t={t}/>;
+ else if(path==="/contact")page=<Contact t={t}/>;
+ else if(path==="/register")page=<Register t={t}/>;
+ else page=<NotFound t={t}/>;
+ return <div className={lang==="fa"?"site is-fa":"site"}><Header lang={lang} setLang={setLang} t={t}/>{page}<Footer t={t}/><a className="floating-mail" href={"mailto:"+EMAIL} aria-label="Email Varia Studio"><Mail size={18}/></a></div>;
 }
