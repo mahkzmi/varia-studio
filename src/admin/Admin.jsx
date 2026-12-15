@@ -83,13 +83,13 @@ export default function Admin(){
  const saveItem=async e=>{
   e.preventDefault();if(!TABLES[editor])return;setBusy(true);setError("");
   try{
-   const payload={...form,price:form.price===""?null:Number(form.price),updated_at:new Date().toISOString()};
+   const allowedFields=TABLES[editor].fields.map(field=>field[0]);const payload=Object.fromEntries(allowedFields.map(key=>[key,form[key]??""]));payload.price=payload.price===""?null:Number(payload.price);payload.updated_at=new Date().toISOString();payload.status=form.status||"draft";
    if(editor==="articles"||editor==="case_studies")payload.published_at=form.status==="published"?(form.published_at||new Date().toISOString()):null;
    if(coverFile)payload.cover_path=await uploadAsset(coverFile,"varia-media",editor);
    if(downloadFile&&editor==="resources")payload.file_path=await uploadAsset(downloadFile,"varia-downloads","resources");
    delete payload.id;delete payload.created_at;delete payload.author_id;
    if(editingId){const {error}=await supabase.from(editor).update(payload).eq("id",editingId);if(error)throw error;}
-   else {const {error}=await supabase.from(editor).insert({...payload,author_id:session.user.id});if(error)throw error;}
+   else {const record=editor==="articles"?{...payload,author_id:session.user.id}:payload;const {error}=await supabase.from(editor).insert(record);if(error)throw error;}
    setEditor(null);setMessage(words.saveOk);await loadSection(section);
   }catch(e){setError(e.message||"Save failed.");}finally{setBusy(false);}
  };
