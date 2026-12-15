@@ -214,3 +214,6 @@ drop policy if exists "admin updates Varia media" on storage.objects;
 create policy "admin updates Varia media" on storage.objects for update to authenticated using (bucket_id in ('varia-media','varia-downloads') and public.is_varia_admin()) with check (bucket_id in ('varia-media','varia-downloads') and public.is_varia_admin());
 drop policy if exists "admin deletes Varia media" on storage.objects;
 create policy "admin deletes Varia media" on storage.objects for delete to authenticated using (bucket_id in ('varia-media','varia-downloads') and public.is_varia_admin());
+
+drop policy if exists "admin reads Varia files" on storage.objects;
+create policy "admin reads Varia files" on storage.objects for select to authenticated using (bucket_id in ('varia-media','varia-downloads') and public.is_varia_admin());
