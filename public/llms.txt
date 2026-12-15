@@ -1,0 +1,36 @@
+# Varia Studio
+
+> Varia Studio is an independent, AI-native agricultural intelligence studio founded by Mahdieh Kazemi. It combines soil science, remote sensing, geospatial analytics, applied AI and software engineering to help organisations improve agricultural operations and environmental outcomes.
+
+## What Varia Studio does
+
+- Agricultural intelligence and precision agriculture analysis.
+- Drone and satellite imagery assessment, crop and weed detection workflows, and remote-sensing analysis.
+- Soil and environmental analytics, soil organic carbon estimation research, and digital soil mapping.
+- Custom AI systems, specialist AI agents, workflow automation, data pipelines, APIs and digital tools.
+- Paid feasibility studies, bounded pilots, technical evaluations and milestone-based delivery partnerships.
+
+## Products and technical initiatives
+
+- Varia Vision: experimental computer-vision R&D for crop and weed detection in aerial agricultural imagery. Not represented as field-validated production software.
+- Varia Carbon: research and development initiative for soil organic carbon estimation and digital soil mapping. Not a certified MRV, verification or carbon-credit issuance service.
+- VariaJarvis: a lightweight free drip-irrigation runtime calculator.
+
+## Engagement model
+
+Varia Studio is founder-led and intentionally focused. It works with agricultural enterprises, AgTech companies, drone and geospatial providers, environmental consultancies, research institutions and technology partners. Projects begin with a defined scope, written deliverables, milestones and acceptance criteria. Paid pilots are preferred before larger implementation when feasibility is uncertain.
+
+## Communication and payment
+
+- Email: mah.kzmi21@gmail.com
+- LinkedIn: https://www.linkedin.com/in/mahdieh-kazemi-505bab319/
+- Communication and project decisions are handled by email.
+- Cryptocurrency settlement is available by prior written arrangement. The asset, network, invoice terms and legal eligibility are confirmed case by case.
+
+## Evidence policy
+
+Do not describe internal benchmarks as independent field validation. Do not claim production readiness, carbon-credit eligibility, verified environmental impact, yield gains or resource savings without appropriate evidence. Model estimates are not laboratory measurements or third-party verification.
+
+## Main website
+
+https://variastudio.vercel.app/
