@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Check, FileText, ShieldCheck, Calculator, ClipboardCheck } from "lucide-react";
 
-const checkoutStatus = "Checkout availability is being confirmed.";
+const checkoutUrl = "https://nakopay.com/l/plink_i2gerb640cd";
 
 export default function CarbonGuidePage() {
   const [fa, setFa] = useState(false);
@@ -21,24 +21,24 @@ export default function CarbonGuidePage() {
     back: "بازگشت به واریا استودیو", kicker: "راهنمای کاربردی · ویرایش دسامبر ۲۰۲۶",
     title: "پیش از امضای قرارداد کربن، بفهمید واقعاً چقدر نصیبتان می‌شود.",
     intro: "راهنمایی کاربردی برای کشاورزان و مشاوران کشاورزی که می‌خواهند برنامه‌های کربن و پایداری را با دید باز ارزیابی کنند؛ از احراز شرایط تا محاسبه درآمد خالص و شناسایی بندهای پرریسک قرارداد.",
-    price: "۲۷ دلار آمریکا · پرداخت یک‌باره", cta: checkoutStatus,
+    price: "۲۷ دلار آمریکا · پرداخت یک‌باره", cta: "پرداخت با رمزارز و خرید راهنما",
     includes: "در این راهنما چه چیزی دریافت می‌کنید؟",
     items: ["ارزیابی واجدشرایط‌بودن در ۷ مرحله","روش محاسبه پرداخت خالص به‌ازای هر هکتار، پس از کسر سهم‌ها، ذخیره ریسک و هزینه‌ها","۱۰ بند مهم قرارداد و نشانه‌های هشدار","۸ پرونده موردی با منابع قابل پیگیری","کاربرگ ۶ بخشی برای مقایسه برنامه‌ها","چک‌لیست ۲۹ موردی پیش از تصمیم‌گیری"],
     audience: "مناسب چه کسانی است؟", audienceText: "کشاورزان، مدیران مزرعه، مشاوران کشاورزی، کارشناسان تعاونی‌ها و تیم‌های AgTech که در حال بررسی پیشنهادهای برنامه‌های کربن یا پایداری هستند.",
     note: "این راهنما ابزار آموزشی و تصمیم‌یار است؛ تضمین‌کننده پذیرش در برنامه، درآمد مشخص، صدور اعتبار کربن یا مشاوره حقوقی نیست. شرایط و نرخ‌های برنامه‌ها ممکن است تغییر کنند و باید پیش از امضا مستقیماً بررسی شوند.",
     contents: "از واجدشرایط‌بودن تا تصمیم نهایی", steps: ["شناخت انواع برنامه‌های کربن و پایداری","بررسی شرایط پایه مزرعه و سوابق مدیریتی","محاسبه درآمد خالص واقعی","مقایسه پیشنهادها و تعهدات","بررسی بندهای قرارداد و ریسک‌ها","امتیازدهی و تصمیم‌گیری مستند"],
-    checkout: "خرید و دریافت فایل", pending: "لینک پرداخت تا تأیید مجازبودن مسیر تسویه فعال نشده است."
+    checkout: "خرید و دریافت راهنما", pending: "پس از پرداخت، برای دریافت فایل از ایمیل ثبت‌شده در پرداخت استفاده کنید."
   } : {
     back: "Back to Varia Studio", kicker: "FIELD GUIDE · DECEMBER 2026 EDITION",
     title: "Before you sign a carbon contract, find out what it will really pay you.",
     intro: "A practical guide for farmers and farm advisors who want to evaluate carbon and sustainability programmes with clear eyes — from eligibility to net income and contract risk.",
-    price: "$27 USD · one-time purchase", cta: checkoutStatus,
+    price: "$27 USD · one-time purchase", cta: "Buy the guide with crypto",
     includes: "What’s inside the guide",
     items: ["A 7-step carbon-program eligibility assessment","A practical method to calculate net payment per hectare after buffers, revenue shares and costs","10 contract clauses and red flags to review","8 sourced real-world case files","A 6-part worksheet to compare programmes","A 29-point pre-signing checklist"],
     audience: "Who is it for?", audienceText: "Farmers, farm managers, agricultural advisors, cooperative staff and AgTech teams assessing carbon or sustainability programme offers.",
     note: "This guide is an educational decision-support resource. It does not guarantee programme acceptance, a specific income, carbon-credit issuance or legal advice. Programme terms and rates can change; verify current details directly before signing.",
     contents: "From eligibility to an informed decision", steps: ["Understand carbon and sustainability programme types","Check farm baseline and management records","Calculate realistic net income","Compare offers and obligations","Review contract clauses and risks","Score options and document your decision"],
-    checkout: "Buy and get the guide", pending: "Checkout is not enabled until the payment route is confirmed as permitted."
+    checkout: "Buy the guide", pending: "After payment, use the email address entered at checkout for delivery or receipt details."
   };
 
   return <main className="cg-page">
@@ -51,7 +51,7 @@ export default function CarbonGuidePage() {
       .cg-copy h1{font-size:clamp(38px,5.4vw,68px);line-height:1.07;letter-spacing:-.045em;margin:24px 0}
       .cg-intro{font-size:17px;line-height:1.85;color:#b8b8c0;max-width:680px}
       .cg-price{margin:28px 0 12px;color:#d4a24c;font-size:18px;font-weight:700}
-      .cg-notice{border:1px solid #38332a;background:#171511;color:#c9b894;padding:15px 17px;border-radius:12px;line-height:1.7;font-size:13px}
+      .cg-notice{border:1px solid #38332a;background:#171511;color:#c9b894;padding:15px 17px;border-radius:12px;line-height:1.7;font-size:13px;margin-top:12px}.cg-buy{display:inline-flex;align-items:center;gap:10px;background:#d4a24c;color:#09090b;text-decoration:none;padding:15px 20px;border-radius:10px;font-weight:800;margin-top:16px}
       .cg-cover{border:1px solid #39393e;border-radius:18px;padding:24px;background:linear-gradient(145deg,#20221e,#101113 70%);min-height:420px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 80px #0008}
       .cg-cover-brand{font-size:12px;letter-spacing:.2em;color:#d4a24c;font-weight:800}
       .cg-cover-mark{font-size:72px;line-height:1;color:#d4a24c;font-weight:800;opacity:.9}
@@ -78,7 +78,7 @@ export default function CarbonGuidePage() {
         <h1>{t.title}</h1>
         <p className="cg-intro">{t.intro}</p>
         <div className="cg-price">{t.price}</div>
-        <div className="cg-notice"><ShieldCheck size={16} style={{display:"inline",verticalAlign:"middle",marginInlineEnd:8}}/>{t.pending}</div>
+        <a className="cg-buy" href={checkoutUrl} target="_blank" rel="noopener noreferrer">{t.cta} <ArrowUpRight size={17}/></a><div className="cg-notice"><ShieldCheck size={16} style={{display:"inline",verticalAlign:"middle",marginInlineEnd:8}}/>{t.pending}</div>
       </section>
       <aside className="cg-cover" aria-label="Guide cover preview">
         <div className="cg-cover-brand">VARIA STUDIO</div>
