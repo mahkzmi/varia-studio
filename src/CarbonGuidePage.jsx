@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Check, FileText, ShieldCheck, Calculator, ClipboardCheck } from "lucide-react";
 
-const checkoutUrl = "https://nakopay.com/l/plink_i2gerb640cd";
+const checkoutUrl = "https://nakopay.com/l/plink_kwgrd4osgs";
+const shopUrl = "https://nakopay.com/shop/varia-studio";
 
 export default function CarbonGuidePage() {
   const [fa, setFa] = useState(false);
@@ -27,7 +28,7 @@ export default function CarbonGuidePage() {
     audience: "مناسب چه کسانی است؟", audienceText: "کشاورزان، مدیران مزرعه، مشاوران کشاورزی، کارشناسان تعاونی‌ها و تیم‌های AgTech که در حال بررسی پیشنهادهای برنامه‌های کربن یا پایداری هستند.",
     note: "این راهنما ابزار آموزشی و تصمیم‌یار است؛ تضمین‌کننده پذیرش در برنامه، درآمد مشخص، صدور اعتبار کربن یا مشاوره حقوقی نیست. شرایط و نرخ‌های برنامه‌ها ممکن است تغییر کنند و باید پیش از امضا مستقیماً بررسی شوند.",
     contents: "از واجدشرایط‌بودن تا تصمیم نهایی", steps: ["شناخت انواع برنامه‌های کربن و پایداری","بررسی شرایط پایه مزرعه و سوابق مدیریتی","محاسبه درآمد خالص واقعی","مقایسه پیشنهادها و تعهدات","بررسی بندهای قرارداد و ریسک‌ها","امتیازدهی و تصمیم‌گیری مستند"],
-    checkout: "خرید و دریافت راهنما", pending: "این لینک پرداخت را انجام می‌دهد؛ تحویل خودکار PDF هنوز تنظیم نشده است."
+    checkout: "خرید و دریافت راهنما", shop: "مشاهده فروشگاه Varia Studio", pending: "پس از تأیید پرداخت، فایل PDF از طریق صفحه خرید و ایمیل رسید در دسترس شما قرار می‌گیرد."
   } : {
     back: "Back to Varia Studio", kicker: "FIELD GUIDE · DECEMBER 2026 EDITION",
     title: "Before you sign a carbon contract, find out what it will really pay you.",
@@ -38,7 +39,7 @@ export default function CarbonGuidePage() {
     audience: "Who is it for?", audienceText: "Farmers, farm managers, agricultural advisors, cooperative staff and AgTech teams assessing carbon or sustainability programme offers.",
     note: "This guide is an educational decision-support resource. It does not guarantee programme acceptance, a specific income, carbon-credit issuance or legal advice. Programme terms and rates can change; verify current details directly before signing.",
     contents: "From eligibility to an informed decision", steps: ["Understand carbon and sustainability programme types","Check farm baseline and management records","Calculate realistic net income","Compare offers and obligations","Review contract clauses and risks","Score options and document your decision"],
-    checkout: "Buy the guide", pending: "This link handles payment; automatic PDF delivery has not been configured yet."
+    checkout: "Buy the guide", shop: "Explore the Varia Studio shop", pending: "After payment is confirmed, your PDF is available on the purchase page and in your receipt email."
   };
 
   return <main className="cg-page">
@@ -51,7 +52,7 @@ export default function CarbonGuidePage() {
       .cg-copy h1{font-size:clamp(38px,5.4vw,68px);line-height:1.07;letter-spacing:-.045em;margin:24px 0}
       .cg-intro{font-size:17px;line-height:1.85;color:#b8b8c0;max-width:680px}
       .cg-price{margin:28px 0 12px;color:#d4a24c;font-size:18px;font-weight:700}
-      .cg-notice{border:1px solid #38332a;background:#171511;color:#c9b894;padding:15px 17px;border-radius:12px;line-height:1.7;font-size:13px;margin-top:12px}.cg-buy{display:inline-flex;align-items:center;gap:10px;background:#d4a24c;color:#09090b;text-decoration:none;padding:15px 20px;border-radius:10px;font-weight:800;margin-top:16px}
+      .cg-notice{border:1px solid #38332a;background:#171511;color:#c9b894;padding:15px 17px;border-radius:12px;line-height:1.7;font-size:13px;margin-top:12px}.cg-buy{display:inline-flex;align-items:center;gap:10px;background:#d4a24c;color:#09090b;text-decoration:none;padding:15px 20px;border-radius:10px;font-weight:800;margin-top:16px}.cg-shop{display:block;width:max-content;color:#d4a24c;text-decoration:none;font-size:13px;margin-top:14px}.cg-shop:hover{text-decoration:underline}
       .cg-cover{border:1px solid #39393e;border-radius:18px;padding:24px;background:linear-gradient(145deg,#20221e,#101113 70%);min-height:420px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 80px #0008}
       .cg-cover-brand{font-size:12px;letter-spacing:.2em;color:#d4a24c;font-weight:800}
       .cg-cover-mark{font-size:72px;line-height:1;color:#d4a24c;font-weight:800;opacity:.9}
@@ -78,7 +79,7 @@ export default function CarbonGuidePage() {
         <h1>{t.title}</h1>
         <p className="cg-intro">{t.intro}</p>
         <div className="cg-price">{t.price}</div>
-        <a className="cg-buy" href={checkoutUrl} target="_blank" rel="noopener noreferrer">{t.cta} <ArrowUpRight size={17}/></a><div className="cg-notice"><ShieldCheck size={16} style={{display:"inline",verticalAlign:"middle",marginInlineEnd:8}}/>{t.pending}</div>
+        <a className="cg-buy" href={checkoutUrl} target="_blank" rel="noopener noreferrer">{t.cta} <ArrowUpRight size={17}/></a><a className="cg-shop" href={shopUrl} target="_blank" rel="noopener noreferrer">{t.shop} <ArrowUpRight size={14}/></a><div className="cg-notice"><ShieldCheck size={16} style={{display:"inline",verticalAlign:"middle",marginInlineEnd:8}}/>{t.pending}</div>
       </section>
       <aside className="cg-cover" aria-label="Guide cover preview">
         <div className="cg-cover-brand">VARIA STUDIO</div>
