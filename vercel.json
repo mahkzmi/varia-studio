@@ -1,6 +1,10 @@
 {
   "rewrites": [
     { "source": "/workflow-friction-index", "destination": "/workflow-friction-index.html" },
-    { "source": "/workflow-friction-index/", "destination": "/workflow-friction-index.html" }
+    { "source": "/workflow-friction-index/", "destination": "/workflow-friction-index.html" },
+    { "source": "/products/varia-weed-intelligence", "destination": "/index.html" },
+    { "source": "/products/varia-weed-intelligence/", "destination": "/index.html" },
+    { "source": "/products/carbon-program-guide", "destination": "/index.html" },
+    { "source": "/products/carbon-program-guide/", "destination": "/index.html" }
   ]
 }
